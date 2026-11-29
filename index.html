@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ICP MCQ Practice Test – Ideology and Constitution of Pakistan</title>
+  <meta name="description" content="Practice Ideology and Constitution of Pakistan MCQs like a real online exam with instant feedback, results and mistake review. Works offline.">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ICP MCQs">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">📘</span>
+      <span class="brand-text">ICP MCQ Test</span>
+    </div>
+    <div class="header-actions">
+      <span id="offlineBadge" class="offline-badge hidden" title="You are offline – the test still works">Offline</span>
+      <button id="installBtn" class="btn btn-small btn-ghost hidden" type="button">⬇ Install App</button>
+      <button id="quitBtn" class="btn btn-small btn-ghost hidden" type="button">↺ Restart Test</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ======================= START SCREEN ======================= -->
+    <section id="startScreen" class="screen active" aria-labelledby="testTitle">
+      <div class="card start-card">
+        <div class="start-hero">
+          <div class="hero-icon" aria-hidden="true">🎓</div>
+          <p class="eyebrow">University MCQ Practice</p>
+          <h1 id="testTitle">Ideology and Constitution of Pakistan</h1>
+          <p class="subtitle">Practise like a real online exam: one question at a time, instant feedback, final score and a full list of your mistakes.</p>
+          <div class="bank-stats">
+            <div class="bank-stat"><strong id="bankCount">0</strong><span>Questions in bank</span></div>
+            <div class="bank-stat"><strong id="topicCount">0</strong><span>Topics</span></div>
+          </div>
+        </div>
+
+        <div id="resumeBox" class="resume-box hidden">
+          <div>
+            <strong>Unfinished test found</strong>
+            <p id="resumeText">You can continue where you left off.</p>
+          </div>
+          <div class="resume-actions">
+            <button id="resumeBtn" class="btn btn-primary btn-small" type="button">Resume</button>
+            <button id="discardBtn" class="btn btn-ghost btn-small" type="button">Discard</button>
+          </div>
+        </div>
+
+        <form id="setupForm" class="setup" novalidate>
+          <fieldset class="field">
+            <legend>Number of questions</legend>
+            <div class="count-options" role="radiogroup">
+              <label class="count-option">
+                <input type="radio" name="count" value="20" checked>
+                <span class="count-box"><strong>20</strong><small>Quick test</small></span>
+              </label>
+              <label class="count-option">
+                <input type="radio" name="count" value="40">
+                <span class="count-box"><strong>40</strong><small>Standard</small></span>
+              </label>
+              <label class="count-option">
+                <input type="radio" name="count" value="80">
+                <span class="count-box"><strong>80</strong><small>Full exam</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="topicSelect" class="field-label">Topic</label>
+            <select id="topicSelect" class="select">
+              <option value="all">All topics (mixed)</option>
+            </select>
+            <p id="availableNote" class="hint"></p>
+          </div>
+
+          <button id="startBtn" class="btn btn-primary btn-large btn-block" type="submit">Start Test ➜</button>
+        </form>
+
+        <details id="flaggedBox" class="flagged-box hidden">
+          <summary><span class="flag-icon" aria-hidden="true">⚠</span> <span id="flaggedSummary"></span></summary>
+          <p class="hint">These questions have a missing or unclear answer in the answer key, so they are not used in tests (no answer was guessed).</p>
+          <div id="flaggedList"></div>
+        </details>
+
+        <p class="tip">Tip: on a computer you can press <kbd>A</kbd>–<kbd>D</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>
+      </div>
+    </section>
+
+    <!-- ======================= QUIZ SCREEN ======================= -->
+    <section id="quizScreen" class="screen" aria-live="polite">
+      <div class="quiz-top">
+        <div class="quiz-meta">
+          <span id="qCounter" class="q-counter">Question 1 of 20</span>
+          <span class="live-score">
+            <span class="pill pill-correct" title="Correct">✔ <b id="liveCorrect">0</b></span>
+            <span class="pill pill-wrong" title="Wrong">✖ <b id="liveWrong">0</b></span>
+          </span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <article id="questionCard" class="card question-card">
+        <span id="qTopic" class="topic-badge"></span>
+        <h2 id="qText" class="q-text"></h2>
+        <div id="optionsBox" class="options" role="group" aria-label="Answer options"></div>
+
+        <div id="feedback" class="feedback hidden" role="status">
+          <div id="feedbackTitle" class="feedback-title"></div>
+          <div id="feedbackAnswer" class="feedback-answer"></div>
+          <div id="feedbackExplain" class="feedback-explain hidden"></div>
+        </div>
+      </article>
+
+      <div class="quiz-actions">
+        <button id="nextBtn" class="btn btn-primary btn-large btn-block" type="button" disabled>Next Question ➜</button>
+      </div>
+    </section>
+
+    <!-- ======================= RESULT SCREEN ======================= -->
+    <section id="resultScreen" class="screen">
+      <div class="card result-card">
+        <p class="eyebrow">Test Completed</p>
+        <h2 class="result-title">Your Result</h2>
+
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle id="ringFg" class="ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-ring-text">
+            <strong id="resPercent">0%</strong>
+            <span id="resScore">0/0</span>
+          </div>
+        </div>
+
+        <p id="resMessage" class="result-message"></p>
+
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-label">Attempted</span><strong id="resAttempted">0</strong></div>
+          <div class="stat stat-correct"><span class="stat-label">Correct</span><strong id="resCorrect">0</strong></div>
+          <div class="stat stat-wrong"><span class="stat-label">Wrong</span><strong id="resWrong">0</strong></div>
+          <div class="stat"><span class="stat-label">Percentage</span><strong id="resPercent2">0%</strong></div>
+          <div class="stat stat-wide"><span class="stat-label">Final Score</span><strong id="resScore2">0/0</strong></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="retakeBtn" class="btn btn-primary" type="button">⟳ Retake Test</button>
+          <button id="mistakesBtn" class="btn btn-secondary" type="button">✎ Practise My Mistakes</button>
+          <button id="restartBtn" class="btn btn-ghost" type="button">↺ Restart Test</button>
+        </div>
+      </div>
+
+      <div class="card review-card">
+        <div class="tabs" role="tablist">
+          <button id="tabWrong" class="tab active" role="tab" aria-selected="true" type="button">Wrong Answers (<span id="wrongCountTab">0</span>)</button>
+          <button id="tabAll" class="tab" role="tab" aria-selected="false" type="button">All Questions (<span id="allCountTab">0</span>)</button>
+        </div>
+        <div id="reviewWrong" class="review-list" role="tabpanel"></div>
+        <div id="reviewAll" class="review-list hidden" role="tabpanel"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirm dialog -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <h3 id="confirmTitle">Restart test?</h3>
+      <p id="confirmText">Your current progress will be lost.</p>
+      <div class="modal-actions">
+        <button id="confirmNo" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="confirmYes" class="btn btn-danger" type="button">Yes, restart</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
