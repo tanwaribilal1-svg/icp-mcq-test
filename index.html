@@ -87,13 +87,45 @@
             </div>
           </fieldset>
 
-          <div class="field">
-            <label for="topicSelect" class="field-label">Topic</label>
-            <select id="topicSelect" class="select">
-              <option value="all">All topics (mixed)</option>
-            </select>
+          <fieldset class="field">
+            <legend>Topic selection</legend>
+            <div class="topic-modes" role="radiogroup" aria-label="Topic selection mode">
+              <label class="mode-option">
+                <input type="radio" name="topicMode" value="all" checked>
+                <span class="mode-box"><strong>All Topics</strong><small>Mixed quiz</small></span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="topicMode" value="single">
+                <span class="mode-box"><strong>Single Topic</strong><small>One topic</small></span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="topicMode" value="multiple">
+                <span class="mode-box"><strong>Select Multiple Topics</strong><small>Custom mix</small></span>
+              </label>
+            </div>
+
+            <div id="singleTopicWrap" class="topic-panel hidden">
+              <label for="topicSelect" class="sr-only">Choose a topic</label>
+              <select id="topicSelect" class="select"></select>
+            </div>
+
+            <div id="multiTopicWrap" class="topic-panel hidden">
+              <div class="multi-toolbar">
+                <span id="multiCountLabel" class="multi-count">0 topics selected</span>
+                <div class="multi-actions">
+                  <button id="selectAllTopicsBtn" class="btn btn-small btn-secondary" type="button">Select All</button>
+                  <button id="clearTopicsBtn" class="btn btn-small btn-ghost" type="button">Clear Selection</button>
+                </div>
+              </div>
+              <div id="multiTopicList" class="multi-list" role="group" aria-label="Available topics"></div>
+              <div id="selectedTopicsSummary" class="selected-summary hidden">
+                <div class="selected-summary-label">Selected topics:</div>
+                <div id="selectedTopicsChips" class="selected-chips"></div>
+              </div>
+            </div>
+
             <p id="availableNote" class="hint"></p>
-          </div>
+          </fieldset>
 
           <button id="startBtn" class="btn btn-primary btn-large btn-block" type="submit">Start Test ➜</button>
         </form>

@@ -1997,10 +1997,38 @@ function poolFor(topic) {
   return topic === 'all' ? USABLE : USABLE.filter((q) => String(q.topic) === String(topic));
 }
 
-/* Pick `count` random questions (or all, if fewer are available) in random order */
+function poolForTopics(topicIds) {
+  const set = new Set(topicIds.map((t) => String(t)));
+  return USABLE.filter((q) => set.has(String(q.topic)));
+}
+
+/* Pick `count` random questions (or all, if fewer are available).
+   When multiple topics are provided, distribute questions evenly across them
+   via randomized round-robin, then shuffle the combined quiz. */
 function pickQuestions(count, topic) {
   const pool = poolFor(topic);
   return shuffle(pool).slice(0, Math.min(count, pool.length)).map((q) => q.id);
+}
+
+function pickQuestionsFromTopics(count, topicIds) {
+  const pools = shuffle(topicIds.map((t) => shuffle(poolFor(t))).filter((p) => p.length > 0));
+  if (!pools.length) return [];
+  const totalAvailable = pools.reduce((sum, p) => sum + p.length, 0);
+  const target = Math.min(count, totalAvailable);
+  const picked = [];
+  const cursors = pools.map(() => 0);
+
+  while (picked.length < target) {
+    let progressed = false;
+    for (let i = 0; i < pools.length && picked.length < target; i++) {
+      if (cursors[i] < pools[i].length) {
+        picked.push(pools[i][cursors[i]++].id);
+        progressed = true;
+      }
+    }
+    if (!progressed) break;
+  }
+  return shuffle(picked);
 }
 
 /* ---------- State ---------- */
@@ -2107,8 +2135,8 @@ function loadSession() {
     return s;
   } catch (e) { return null; }
 }
-function savePrefs(count, topic) {
-  try { localStorage.setItem(COUNT_KEY, JSON.stringify({ count, topic })); } catch (e) { /* ignore */ }
+function savePrefs(prefs) {
+  try { localStorage.setItem(COUNT_KEY, JSON.stringify(prefs)); } catch (e) { /* ignore */ }
 }
 function loadPrefs() {
   try { return JSON.parse(localStorage.getItem(COUNT_KEY)) || null; } catch (e) { return null; }
@@ -2151,11 +2179,72 @@ function getSelectedCount() {
   return checked ? parseInt(checked.value, 10) : 20;
 }
 
+function getTopicMode() {
+  const checked = document.querySelector('input[name="topicMode"]:checked');
+  return checked ? checked.value : 'all';
+}
+
+function getSelectedMultiTopics() {
+  return [...document.querySelectorAll('#multiTopicList input[type="checkbox"]:checked')]
+    .map((cb) => parseInt(cb.value, 10));
+}
+
+function updateTopicModeUI() {
+  const mode = getTopicMode();
+  $('singleTopicWrap').classList.toggle('hidden', mode !== 'single');
+  $('multiTopicWrap').classList.toggle('hidden', mode !== 'multiple');
+  updateMultiSelectionUI();
+  updateAvailableNote();
+}
+
+function updateMultiSelectionUI() {
+  const selected = getSelectedMultiTopics();
+  document.querySelectorAll('#multiTopicList .topic-check').forEach((row) => {
+    const cb = row.querySelector('input[type="checkbox"]');
+    row.classList.toggle('is-checked', cb.checked);
+  });
+  $('multiCountLabel').textContent =
+    `${selected.length} topic${selected.length === 1 ? '' : 's'} selected`;
+
+  const sumBox = $('selectedTopicsSummary');
+  const chips = $('selectedTopicsChips');
+  chips.innerHTML = '';
+  if (selected.length > 0) {
+    selected.forEach((idx) => chips.appendChild(el('span', 'selected-chip', TOPICS[idx])));
+    sumBox.classList.remove('hidden');
+  } else {
+    sumBox.classList.add('hidden');
+  }
+}
+
 function updateAvailableNote() {
-  const topic = $('topicSelect').value;
-  const available = poolFor(topic).length;
+  const mode = getTopicMode();
   const count = getSelectedCount();
   const note = $('availableNote');
+  const startBtn = $('startBtn');
+
+  if (mode === 'multiple') {
+    const selected = getSelectedMultiTopics();
+    if (!selected.length) {
+      note.textContent = 'Select one or more topics above to start the quiz.';
+      startBtn.disabled = true;
+      return;
+    }
+    startBtn.disabled = false;
+    const available = poolForTopics(selected).length;
+    if (available < count) {
+      note.textContent = `${available} questions available across ${selected.length} selected topic${selected.length === 1 ? '' : 's'} – all ${available} will be used.`;
+    } else if (selected.length > 1) {
+      note.textContent = `${available} questions available across ${selected.length} topics. ${count} will be picked evenly and mixed at random.`;
+    } else {
+      note.textContent = `${available} questions available. ${count} will be picked at random.`;
+    }
+    return;
+  }
+
+  startBtn.disabled = false;
+  const topic = mode === 'all' ? 'all' : $('topicSelect').value;
+  const available = poolFor(topic).length;
   if (available < count) {
     note.textContent = `${available} questions available for this selection – all ${available} will be used.`;
   } else {
@@ -2166,23 +2255,58 @@ function updateAvailableNote() {
 function initStartScreen() {
   $('bankCount').textContent = USABLE.length;
   $('topicCount').textContent = TOPICS.length;
+
   const sel = $('topicSelect');
+  const multiList = $('multiTopicList');
+  sel.innerHTML = '';
+  multiList.innerHTML = '';
+
   TOPICS.forEach((t, i) => {
     const n = poolFor(i).length;
     if (!n) return;
+
+    // Single-topic dropdown option
     const opt = el('option', null, `${t} (${n})`);
     opt.value = String(i);
     sel.appendChild(opt);
+
+    // Multi-topic checkbox row
+    const row = el('label', 'topic-check');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = String(i);
+    cb.addEventListener('change', () => {
+      updateMultiSelectionUI();
+      updateAvailableNote();
+    });
+    row.appendChild(cb);
+    row.appendChild(el('span', 'topic-check-name', t));
+    row.appendChild(el('span', 'topic-check-count', `${n} Qs`));
+    multiList.appendChild(row);
   });
-  sel.options[0].textContent = `All topics (mixed) (${USABLE.length})`;
 
   const prefs = loadPrefs();
   if (prefs) {
     const r = document.querySelector(`input[name="count"][value="${prefs.count}"]`);
     if (r) r.checked = true;
-    if ([...sel.options].some((o) => o.value === String(prefs.topic))) sel.value = String(prefs.topic);
+    if (prefs.mode) {
+      const mr = document.querySelector(`input[name="topicMode"][value="${prefs.mode}"]`);
+      if (mr) mr.checked = true;
+    } else if (prefs.topic && prefs.topic !== 'all') {
+      const mr = document.querySelector('input[name="topicMode"][value="single"]');
+      if (mr) mr.checked = true;
+    }
+    if (prefs.topic !== undefined && [...sel.options].some((o) => o.value === String(prefs.topic))) {
+      sel.value = String(prefs.topic);
+    }
+    if (Array.isArray(prefs.topics)) {
+      const wanted = new Set(prefs.topics.map(String));
+      multiList.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.checked = wanted.has(cb.value);
+      });
+    }
   }
-  updateAvailableNote();
+  updateTopicModeUI();
   refreshResumeBox();
 }
 
@@ -2203,8 +2327,10 @@ function startTest(config) {
   let ids;
   if (config.type === 'custom') {
     ids = shuffle(config.ids);
+  } else if (config.mode === 'multiple') {
+    ids = pickQuestionsFromTopics(config.count, config.topics || []);
   } else {
-    ids = pickQuestions(config.count, config.topic);
+    ids = pickQuestions(config.count, config.mode === 'single' ? config.topic : 'all');
   }
   if (!ids.length) {
     toast('No questions available for this selection.');
@@ -2531,9 +2657,20 @@ function bindEvents() {
   $('setupForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const count = getSelectedCount();
+    const mode = getTopicMode();
     const topic = $('topicSelect').value;
-    savePrefs(count, topic);
-    const begin = () => startTest({ type: 'random', count, topic });
+    const topics = getSelectedMultiTopics();
+
+    if (mode === 'multiple' && !topics.length) {
+      toast('Please select at least one topic.');
+      return;
+    }
+
+    savePrefs({ count, mode, topic, topics });
+    const config = mode === 'multiple'
+      ? { type: 'random', count, mode, topics }
+      : { type: 'random', count, mode, topic: mode === 'single' ? topic : 'all' };
+    const begin = () => startTest(config);
     if (loadSession()) {
       confirmDialog('Start a new test?', 'Your unfinished test will be discarded.', 'Start new', begin);
     } else {
@@ -2541,7 +2678,18 @@ function bindEvents() {
     }
   });
   document.querySelectorAll('input[name="count"]').forEach((r) => r.addEventListener('change', updateAvailableNote));
+  document.querySelectorAll('input[name="topicMode"]').forEach((r) => r.addEventListener('change', updateTopicModeUI));
   $('topicSelect').addEventListener('change', updateAvailableNote);
+  $('selectAllTopicsBtn').addEventListener('click', () => {
+    document.querySelectorAll('#multiTopicList input[type="checkbox"]').forEach((cb) => { cb.checked = true; });
+    updateMultiSelectionUI();
+    updateAvailableNote();
+  });
+  $('clearTopicsBtn').addEventListener('click', () => {
+    document.querySelectorAll('#multiTopicList input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+    updateMultiSelectionUI();
+    updateAvailableNote();
+  });
 
   $('resumeBtn').addEventListener('click', () => {
     const saved = loadSession();
