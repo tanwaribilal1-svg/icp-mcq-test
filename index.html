@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ICP MCQ Practice Test – Ideology and Constitution of Pakistan</title>
-  <meta name="description" content="Practice Ideology and Constitution of Pakistan MCQs like a real online exam with instant feedback, results and mistake review. Works offline.">
+  <title>MCQ Practice Test – Islamiyat &amp; Understanding of Holy Quran</title>
+  <meta name="description" content="Practice Islamiyat and Understanding of Holy Quran MCQs like a real online exam with instant feedback, live timer, results and mistake review. Works offline.">
   <meta name="theme-color" content="#4f46e5">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="ICP MCQs">
+  <meta name="apple-mobile-web-app-title" content="MCQ Test">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,7 +21,7 @@
   <header class="app-header">
     <div class="brand">
       <span class="brand-logo" aria-hidden="true">📘</span>
-      <span class="brand-text">ICP MCQ Test</span>
+      <span class="brand-text">MCQ Practice Test</span>
     </div>
     <div class="header-actions">
       <span id="offlineBadge" class="offline-badge hidden" title="You are offline – the test still works">Offline</span>
@@ -37,10 +37,11 @@
         <div class="start-hero">
           <div class="hero-icon" aria-hidden="true">🎓</div>
           <p class="eyebrow">University MCQ Practice</p>
-          <h1 id="testTitle">Ideology and Constitution of Pakistan</h1>
-          <p class="subtitle">Practise like a real online exam: one question at a time, instant feedback, final score and a full list of your mistakes.</p>
+          <h1 id="testTitle">Islamiyat &amp; Understanding of Holy Quran</h1>
+          <p class="subtitle">Practise like a real online exam: one question at a time, instant feedback, live timer, final score and a full list of your mistakes.</p>
           <div class="bank-stats">
-            <div class="bank-stat"><strong id="bankCount">0</strong><span>Questions in bank</span></div>
+            <div class="bank-stat"><strong id="bankCount">0</strong><span>Questions</span></div>
+            <div class="bank-stat"><strong id="subjectCount">0</strong><span>Subjects</span></div>
             <div class="bank-stat"><strong id="topicCount">0</strong><span>Topics</span></div>
           </div>
         </div>
@@ -57,6 +58,11 @@
         </div>
 
         <form id="setupForm" class="setup" novalidate>
+          <fieldset class="field">
+            <legend>Subject</legend>
+            <div id="subjectModes" class="subject-modes" role="radiogroup" aria-label="Subject selection"></div>
+          </fieldset>
+
           <fieldset class="field">
             <legend>Number of questions</legend>
             <div class="count-options" role="radiogroup">
@@ -139,10 +145,13 @@
       <div class="quiz-top">
         <div class="quiz-meta">
           <span id="qCounter" class="q-counter">Question 1 of 20</span>
-          <span class="live-score">
-            <span class="pill pill-correct" title="Correct">✔ <b id="liveCorrect">0</b></span>
-            <span class="pill pill-wrong" title="Wrong">✖ <b id="liveWrong">0</b></span>
-          </span>
+          <div class="quiz-meta-right">
+            <span id="liveTimer" class="pill pill-timer" title="Elapsed time" aria-label="Elapsed time">⏱ <b id="timerDisplay">00:00</b></span>
+            <span class="live-score">
+              <span class="pill pill-correct" title="Correct">✔ <b id="liveCorrect">0</b></span>
+              <span class="pill pill-wrong" title="Wrong">✖ <b id="liveWrong">0</b></span>
+            </span>
+          </div>
         </div>
         <div class="progress" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div id="progressBar" class="progress-bar"></div>
@@ -193,6 +202,23 @@
           <div class="stat stat-wide"><span class="stat-label">Final Score</span><strong id="resScore2">0/0</strong></div>
         </div>
 
+        <div class="time-stats-grid" aria-label="Time and speed statistics">
+          <div class="stat stat-time stat-time-main">
+            <span class="stat-label">⏱ Total Time</span>
+            <strong id="resTotalTime">00:00</strong>
+          </div>
+          <div class="stat stat-time">
+            <span class="stat-label">Avg Time / Q</span>
+            <strong id="resAvgTime">0.00 s</strong>
+            <small class="stat-sub">seconds / question</small>
+          </div>
+          <div class="stat stat-time">
+            <span class="stat-label">⚡ Avg Speed</span>
+            <strong id="resAvgSpeed">0.00 q/s</strong>
+            <small class="stat-sub">questions / second</small>
+          </div>
+        </div>
+
         <div class="result-actions">
           <button id="retakeBtn" class="btn btn-primary" type="button">⟳ Retake Test</button>
           <button id="mistakesBtn" class="btn btn-secondary" type="button">✎ Practise My Mistakes</button>
@@ -224,6 +250,2072 @@
   </div>
 
   <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- =====================================================================
+       MCQ QUESTION BANK (HTML FORMAT)
+       How to add your MCQs:
+       1. Find the <div class="mcq-subject"> and <div class="mcq-topic"> below.
+       2. Paste one <article class="mcq" data-answer="A"> block inside that topic.
+       3. Set data-answer to "A", "B", "C", or "D" (or mark the correct <li> with data-correct="true").
+       4. Put the question inside <p class="q"> and the 4 options inside <ul><li>...</li></ul>.
+       5. Optional: add <p class="exp">Explanation text</p>.
+
+       TEMPLATE (copy & paste inside any topic):
+       <article class="mcq" data-answer="B">
+         <p class="q">Your question text here?</p>
+         <ul>
+           <li data-opt="A">First option</li>
+           <li data-opt="B">Correct option</li>
+           <li data-opt="C">Third option</li>
+           <li data-opt="D">Fourth option</li>
+         </ul>
+         <p class="exp">Optional explanation here.</p>
+       </article>
+       ===================================================================== -->
+  <section id="mcq-bank" hidden aria-hidden="true">
+
+    <!-- ==================== SUBJECT 1: ISLAMIYAT ==================== -->
+    <div class="mcq-subject" data-subject="Islamiyat">
+      <div class="mcq-topic" data-topic="1. Pillars of Islam">
+        <!-- Paste Pillars of Islam MCQs here -->
+      </div>
+
+      <div class="mcq-topic" data-topic="2. Introduction to Hadith">
+                <article class="mcq" data-answer="A">
+          <p class="q">What is the literal meaning of the Arabic word 'Hadith'?</p>
+          <ul>
+            <li data-opt="A">A new statement</li>
+            <li data-opt="B">A sacred song</li>
+            <li data-opt="C">An ancient tradition</li>
+            <li data-opt="D">A written law</li>
+          </ul>
+          <p class="exp">In the 'Introduction to Hadith' slides, the literal meaning of Hadith is defined as 'a new statement'.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">How is 'Hadith' technically defined in Islamic sciences?</p>
+          <ul>
+            <li data-opt="A">Only the written letters sent by the Prophet (ﷺ) to kings</li>
+            <li data-opt="B">The narration of the sayings, actions, and approvals (Taqreer) of Prophet Muhammad (ﷺ)</li>
+            <li data-opt="C">The legal rulings deduced by analogical reasoning</li>
+            <li data-opt="D">The consensus of Muslim jurists after the Prophet's (ﷺ) demise</li>
+          </ul>
+          <p class="exp">Hadith is technically defined as the narration of the sayings (Qawl), actions (Fi'l), and approvals (Taqreer) of the Holy Prophet Muhammad (ﷺ).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Which two sources constitute the Primary Sources of Islamic Shariah?</p>
+          <ul>
+            <li data-opt="A">Quran and Sunnah</li>
+            <li data-opt="B">Tafsir and Fiqh</li>
+            <li data-opt="C">Ijma and Qiyas</li>
+            <li data-opt="D">Qiyas and Istihsan</li>
+          </ul>
+          <p class="exp">The Primary Sources of Islamic Shariah are the Holy Quran (revealed through Jibreel A.S.) and the Sunnah (the model behavior of the Holy Prophet ﷺ).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Which two sources constitute the Secondary Sources of Islamic Shariah?</p>
+          <ul>
+            <li data-opt="A">Ijma (Consensus) and Qiyas (Analogy)</li>
+            <li data-opt="B">Quran and Hadith</li>
+            <li data-opt="C">Sunnah and Seerah</li>
+            <li data-opt="D">Taqreer and Wahy</li>
+          </ul>
+          <p class="exp">The Secondary Sources of Islamic Shariah are Ijma (agreement of Muslim jurists/scholars) and Qiyas (process of analogical deduction from Nas).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">How is 'Ijma' defined in the context of Sources of Islamic Shariah?</p>
+          <ul>
+            <li data-opt="A">The personal opinion of a single judge</li>
+            <li data-opt="B">The direct revelation recited in daily prayers</li>
+            <li data-opt="C">Agreement of the jurists/scholars of this Ummah after Muhammad's (ﷺ) demise upon a rule of Islamic Law</li>
+            <li data-opt="D">A silent approval given by the Prophet (ﷺ) to a companion</li>
+          </ul>
+          <p class="exp">Ijma is the unanimous agreement of the qualified jurists of the Ummah after the demise of the Prophet (ﷺ) upon a ruling of Islamic Law.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What is 'Qiyas' in Islamic jurisprudence?</p>
+          <ul>
+            <li data-opt="A">A process of deduction by which the law of an explicit text (Nas) is applied to new cases not clearly covered by other sources</li>
+            <li data-opt="B">The chronological study of Makki and Madni surahs</li>
+            <li data-opt="C">The consensus of the companions in Madinah</li>
+            <li data-opt="D">The literal memorization of Hadith chains</li>
+          </ul>
+          <p class="exp">Qiyas (Analogy) is a process of legal deduction whereby a ruling from an established text (Nas) is extended to an unaddressed case sharing the same effective cause.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">In Hadith terminology, what is meant by 'Taqreer' (Approval)?</p>
+          <ul>
+            <li data-opt="A">A speech delivered by the Prophet (ﷺ) on Friday</li>
+            <li data-opt="B">When a companion did or said something in the Prophet's (ﷺ) presence and he confirmed it, prohibited it, or remained silent</li>
+            <li data-opt="C">A verse of the Quran abrogated during the Madni period</li>
+            <li data-opt="D">A physical action performed by the Prophet (ﷺ) during Hajj</li>
+          </ul>
+          <p class="exp">Taqreer refers to a companion saying or doing something in the Prophet's (ﷺ) presence which the Prophet (ﷺ) affirmed or did not object to.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Which incident is cited in the study material as an example of 'Taqreer' (Approval) in Hadith?</p>
+          <ul>
+            <li data-opt="A">The Prophet (ﷺ) commanding believers to change evil with their hand, tongue, or heart</li>
+            <li data-opt="B">Hazrat Salman (R.A.) advising Hazrat Abu Ad-Darda (R.A.) about fulfilling rights of one's Lord, soul, and family, and the Prophet (ﷺ) saying 'Salman has spoken the truth'</li>
+            <li data-opt="C">The Prophet (ﷺ) defining a true Muslim as one from whose tongue and hand Muslims are safe</li>
+            <li data-opt="D">The Prophet (ﷺ) performing Wudu once, twice, and three times</li>
+          </ul>
+          <p class="exp">When Hazrat Abu Ad-Darda (R.A.) reported Hazrat Salman's (R.A.) advice on balancing rights to the Prophet (ﷺ), the Prophet (ﷺ) confirmed it by saying, 'Salman has spoken the truth.'</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">Which Hadith is presented in the study material as an example of a 'Saying' (Qawl) of the Holy Prophet (ﷺ)?</p>
+          <ul>
+            <li data-opt="A">'The Prophet (ﷺ) performed Wudu one time each, and two times, and three times'</li>
+            <li data-opt="B">'Pray as you have seen me praying'</li>
+            <li data-opt="C">'The Muslim is the one from whose tongue and hand the Muslims are safe, and the Muhajir is the one who leaves what Allah has forbidden'</li>
+            <li data-opt="D">'Salman has spoken the truth'</li>
+          </ul>
+          <p class="exp">The narration 'الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُ' is given as the primary example of a verbal Hadith (Saying).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">Which narration is cited in the study material as an example of an 'Action' (Fi'l) Hadith?</p>
+          <ul>
+            <li data-opt="A">Abu Hurairah (R.A.) narrating the six rights of a Muslim over another Muslim</li>
+            <li data-opt="B">Ibn Umar (R.A.) narrating the five pillars of Islam</li>
+            <li data-opt="C">Salman (R.A.) advising Abu Ad-Darda (R.A.)</li>
+            <li data-opt="D">Jabir (R.A.) narrating that the Prophet (ﷺ) performed Wudu washing each limb once, twice, and three times</li>
+          </ul>
+          <p class="exp">Thabit bin Abi Safiyyah's report from Abu Ja'far and Jabir (R.A.) regarding how the Prophet (ﷺ) performed Wudu once, twice, and three times illustrates an Action Hadith.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What are the two categories of Divine Revelation (Wahy) mentioned in the 'Importance of Hadith' section?</p>
+          <ul>
+            <li data-opt="A">Spoken (Matluww) and Unspoken (Ghair-Matluww)</li>
+            <li data-opt="B">Qawl and Taqreer</li>
+            <li data-opt="C">Makki and Madni</li>
+            <li data-opt="D">Ijma and Qiyas</li>
+          </ul>
+          <p class="exp">Divine revelation is divided into Spoken/Recited revelation (Wahy Matluww — the Quran) and Unspoken/Unrecited revelation (Wahy Ghair-Matluww — Hadith/Sunnah).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">Which Quranic verse states: 'And We have also revealed the Dhikr to you, so that you may clearly explain to men what was revealed to them'?</p>
+          <ul>
+            <li data-opt="A">Surah An-Nisa: 80</li>
+            <li data-opt="B">Surah Al-Baqarah: 43</li>
+            <li data-opt="C">Surah Al-Hashr: 7</li>
+            <li data-opt="D">Surah An-Nahl: 44</li>
+          </ul>
+          <p class="exp">Surah An-Nahl (16:44) establishes the Prophet's (ﷺ) divinely mandated role as the authoritative explainer of the Quran.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What principle does Surah An-Nisa (4:80) — 'مَنْ يُطِعِ الرَّسُولَ فَقَدْ أَطَاعَ اللَّهَ' — establish regarding the authority of the Prophet (ﷺ)?</p>
+          <ul>
+            <li data-opt="A">Obedience to the Messenger ended after his lifetime</li>
+            <li data-opt="B">Only the written Quran requires obedience</li>
+            <li data-opt="C">Whoever obeys the Messenger has verily obeyed Allah (SWT)</li>
+            <li data-opt="D">Obedience to the Messenger is optional in worldly matters</li>
+          </ul>
+          <p class="exp">Surah An-Nisa (4:80) equates obedience to the Messenger (ﷺ) directly with obedience to Allah (SWT).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">According to Surah Al-Hashr (59:7) — 'وَمَا آتَاكُمُ الرَّسُولُ فَخُذُوهُ وَمَا نَهَاكُمْ عَنْهُ فَانْتَهُوا' — how must believers respond to the commands and prohibitions of the Prophet (ﷺ)?</p>
+          <ul>
+            <li data-opt="A">Follow only what is also explicitly repeated in the Quran</li>
+            <li data-opt="B">Consult tribal elders before accepting his prohibitions</li>
+            <li data-opt="C">Take whatever the Messenger gives you, and abstain from whatever he forbids you</li>
+            <li data-opt="D">Apply his commands only during times of war</li>
+          </ul>
+          <p class="exp">Surah Al-Hashr (59:7) commands believers unconditionally to accept whatever the Messenger (ﷺ) gives and refrain from whatever he forbids.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In the Hadith recorded in Muwatta Malik (Kitab al-Qadr), which two things did the Holy Prophet (ﷺ) say he left behind so that believers will never go astray if they hold fast to them?</p>
+          <ul>
+            <li data-opt="A">Makkah and Madinah</li>
+            <li data-opt="B">Ijma and Qiyas</li>
+            <li data-opt="C">The Ka'bah and Masjid-e-Nabawi</li>
+            <li data-opt="D">The Book of Allah (Quran) and his Sunnah</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) declared: 'I have left amongst you two things; if you hold them fast, you will never stray: the Book of Allah and my Sunnah.'</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">According to the Hadith in Sunan Ibn Majah on the Love of the Prophet (ﷺ), when does a person attain true faith?</p>
+          <ul>
+            <li data-opt="A">When he visits Madinah once in his lifetime</li>
+            <li data-opt="B">When he memorizes forty Hadiths</li>
+            <li data-opt="C">When he loves the Prophet (ﷺ) equally with his parents</li>
+            <li data-opt="D">When the Prophet (ﷺ) becomes more beloved to him than his child, his father, and all people</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) said: 'None of you truly believes until I am more beloved to him than his child, his father and all the people.'</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">Which two companions are specifically mentioned in the slide on 'The Love of the Prophet: A Cornerstone of Faith' as exemplars of loving the Prophet (ﷺ)?</p>
+          <ul>
+            <li data-opt="A">Hazrat Khalid bin Walid (R.A.) and Hazrat Hamza (R.A.)</li>
+            <li data-opt="B">Hazrat Salman Farsi (R.A.) and Hazrat Abu Hurairah (R.A.)</li>
+            <li data-opt="C">Hazrat Abdullah bin Umar (R.A.) and Hazrat Abu Bakr (R.A.) with his son at Badr</li>
+            <li data-opt="D">Hazrat Ali (R.A.) and Hazrat Bilal (R.A.)</li>
+          </ul>
+          <p class="exp">The slide highlights Hazrat Abdullah bin Umar (R.A.) and Hazrat Abu Bakr (R.A.) and his son at the Battle of Badr as examples of supreme devotion to the Prophet (ﷺ).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">According to the Hadith in Sahih Muslim on confronting evil ('مَنْ رَأَى مِنْكُمْ مُنْكَرًا...'), what is the correct hierarchy of responses for a believer?</p>
+          <ul>
+            <li data-opt="A">First with the heart, then with the tongue, then with the hand</li>
+            <li data-opt="B">First with the tongue, then with wealth, then with silence</li>
+            <li data-opt="C">Only with the heart in all circumstances</li>
+            <li data-opt="D">First with the hand, if unable then with the tongue, and if unable then with the heart</li>
+          </ul>
+          <p class="exp">A Muslim who sees an evil must stop it with his hand (physically if within lawful authority), if unable then with his tongue (verbally), and if unable then disapprove of it in his heart.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In the Hadith on confronting evil, how does the Holy Prophet (ﷺ) describe changing evil silently in one's heart?</p>
+          <ul>
+            <li data-opt="A">As an invalid response</li>
+            <li data-opt="B">As the complete perfection of faith</li>
+            <li data-opt="C">As the weakest form of Faith (أَضْعَفُ الْإِيمَانِ)</li>
+            <li data-opt="D">As equivalent to physical struggle</li>
+          </ul>
+          <p class="exp">Disapproving of evil in one's heart when unable to stop it by hand or tongue is described by the Prophet (ﷺ) as 'the weakest form of Faith' (أضعف الإيمان).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">Which Islamic duty is directly linked to the Hadith on confronting evil in the study material?</p>
+          <ul>
+            <li data-opt="A">Silat-ur-Rahim (maintaining kinship)</li>
+            <li data-opt="B">Qasr-us-Salah (shortening prayers during travel)</li>
+            <li data-opt="C">Tawaf-ul-Wida (farewell circumambulation)</li>
+            <li data-opt="D">Amr bil Ma'roof wa Nahi anil Munkar (enjoining good and forbidding evil)</li>
+          </ul>
+          <p class="exp">The slide links this Hadith directly to the core Islamic obligation of 'Amr bil Ma'roof wa Nahi anil Munkar' (enjoining good and forbidding evil).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">According to the Hadith in Sahih Muslim ('لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ...'), what is required for a person to be a true believer?</p>
+          <ul>
+            <li data-opt="A">To fast every Monday and Thursday</li>
+            <li data-opt="B">To love/like for his brother what he loves/likes for himself</li>
+            <li data-opt="C">To pray Tahajjud every night</li>
+            <li data-opt="D">To give half of his wealth to his neighbor</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) stated: 'No one of you becomes a true believer until he likes for his brother what he likes for himself.'</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Which modern unethical business practices are highlighted under the Hadith 'Love for Your Brother What You Love for Yourself'?</p>
+          <ul>
+            <li data-opt="A">Opening multiple branches in one city</li>
+            <li data-opt="B">Deceptive marketing tactics such as exaggerated claims, deceptive packaging/misleading labels, and hidden fees or charges</li>
+            <li data-opt="C">Advertising products on television</li>
+            <li data-opt="D">Giving discounts to regular customers</li>
+          </ul>
+          <p class="exp">Applying the Golden Rule of liking for others what one likes for oneself prohibits deceptive marketing tactics including exaggerated claims, misleading labels, and hidden fees.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">According to the agreed-upon Hadith (Muttafaqun Alayh), how many qualities make a person a 'sheer hypocrite' (Munafiq Khalis)?</p>
+          <ul>
+            <li data-opt="A">Six qualities</li>
+            <li data-opt="B">Two qualities</li>
+            <li data-opt="C">Four qualities</li>
+            <li data-opt="D">Three qualities</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) listed four qualities which, if all are present, make a person a sheer hypocrite (Munafiq Khalis), and possessing even one means having a trait of hypocrisy until abandoned.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Which of the following is NOT one of the four signs of a sheer hypocrite (Munafiq) mentioned in the Hadith?</p>
+          <ul>
+            <li data-opt="A">When he becomes wealthy, he delays paying Zakat</li>
+            <li data-opt="B">When he speaks, he lies</li>
+            <li data-opt="C">When entrusted with something, he betrays trust</li>
+            <li data-opt="D">When he promises, he acts treacherously</li>
+          </ul>
+          <p class="exp">The four signs mentioned in the Hadith are: betraying trust, lying when speaking, breaking promises/acting treacherously, and behaving abusively/insultingly when arguing (إِذَا خَاصَمَ فَجَرَ).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">How many rights of one Muslim over another are enumerated in the Hadith narrated by Hazrat Abu Hurairah (R.A.)?</p>
+          <ul>
+            <li data-opt="A">Four rights</li>
+            <li data-opt="B">Seven rights</li>
+            <li data-opt="C">Six rights</li>
+            <li data-opt="D">Five rights</li>
+          </ul>
+          <p class="exp">Hazrat Abu Hurairah (R.A.) narrated that the Messenger of Allah (ﷺ) said: 'There are six rights of a Muslim upon a Muslim' (greeting, accepting invitations, giving sincere advice, saying Yarhamuk-Allah when sneezing, visiting when sick, and following the funeral).</p>
+        </article>
+      </div>
+
+      <div class="mcq-topic" data-topic="3. The concept of Jihad in Islam">
+        <!-- Paste The concept of Jihad in Islam MCQs here -->
+      </div>
+
+      <div class="mcq-topic" data-topic="4. Seerat-un-Nabi (SAW)">
+                <article class="mcq" data-answer="D">
+          <p class="q">How is the total lifespan of 63 years of the Holy Prophet (ﷺ) divided between the pre-prophethood and post-prophethood periods?</p>
+          <ul>
+            <li data-opt="A">43 years before prophethood and 20 years after prophethood</li>
+            <li data-opt="B">38 years before prophethood and 25 years after prophethood</li>
+            <li data-opt="C">35 years before prophethood and 28 years after prophethood</li>
+            <li data-opt="D">40 years before prophethood and 23 years after prophethood</li>
+          </ul>
+          <p class="exp">The Holy Prophet (ﷺ) lived 40 years before receiving prophethood and 23 years after prophethood (13 years in Makkah and 10 years in Madinah).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">Into which two phases is the 23-year prophetic mission of the Holy Prophet (ﷺ) divided?</p>
+          <ul>
+            <li data-opt="A">12 years Makki period and 11 years Madni period</li>
+            <li data-opt="B">10 years Makki period and 13 years Madni period</li>
+            <li data-opt="C">15 years Makki period and 8 years Madni period</li>
+            <li data-opt="D">13 years Makki period and 10 years Madni period</li>
+          </ul>
+          <p class="exp">Following the first revelation at age 40, the Makki phase lasted 13 years and the Madni phase lasted 10 years.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">On which day and in which historical year was the Holy Prophet (ﷺ) born in Makkah?</p>
+          <ul>
+            <li data-opt="A">Thursday morning, 572 A.D.</li>
+            <li data-opt="B">Monday morning, 571 A.D. (Year of the Elephant)</li>
+            <li data-opt="C">Wednesday morning, 575 A.D.</li>
+            <li data-opt="D">Friday morning, 570 A.D.</li>
+          </ul>
+          <p class="exp">The Holy Prophet (ﷺ) was born in Makkah on Monday morning in the Year of the Elephant (571 A.D.), about 55 days after Abrahah's unsuccessful expedition.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">According to authentic books of Seerah cited in the study material, on what Islamic calendar date was the Holy Prophet (ﷺ) born?</p>
+          <ul>
+            <li data-opt="A">1st Muharram</li>
+            <li data-opt="B">12th Rajab</li>
+            <li data-opt="C">9th Rabi-ul-Awwal</li>
+            <li data-opt="D">27th Ramadan</li>
+          </ul>
+          <p class="exp">Authentic books of Seerah record the birth of the Holy Prophet (ﷺ) on the 9th of Rabi-ul-Awwal.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">How many days after Abrahah's unsuccessful expedition against Makkah was the Holy Prophet (ﷺ) born?</p>
+          <ul>
+            <li data-opt="A">Approximately 30 days</li>
+            <li data-opt="B">Approximately 40 days</li>
+            <li data-opt="C">Approximately 70 days</li>
+            <li data-opt="D">Approximately 55 days</li>
+          </ul>
+          <p class="exp">The Holy Prophet (ﷺ) was born some fifty-five days after Abrahah's failed attack on the Ka'bah.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">To which clan and tribe did the Holy Prophet (ﷺ) belong?</p>
+          <ul>
+            <li data-opt="A">Banu Hashim of Quraish</li>
+            <li data-opt="B">Banu Umayyah of Quraish</li>
+            <li data-opt="C">Banu Adi of Quraish</li>
+            <li data-opt="D">Banu Makhzum of Quraish</li>
+          </ul>
+          <p class="exp">He was born in the noblest clan of Banu Hashim, which belonged to the tribe of Quraish.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In the authentic genealogy of the Holy Prophet (ﷺ) recorded in Sahih al-Bukhari, up to which ancestor is his lineage traced?</p>
+          <ul>
+            <li data-opt="A">Fihr</li>
+            <li data-opt="B">Qusayy</li>
+            <li data-opt="C">Adnan</li>
+            <li data-opt="D">Mudar</li>
+          </ul>
+          <p class="exp">The narration from Sahih al-Bukhari traces the blessed lineage of Muhammad bin Abdullah (ﷺ) consecutively up to Adnan.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What were the names of the parents of the Holy Prophet (ﷺ)?</p>
+          <ul>
+            <li data-opt="A">Abdul Muttalib and Fatimah bint Asad</li>
+            <li data-opt="B">Hamzah bin Abdul Muttalib and Khadijah bint Khuwaylid</li>
+            <li data-opt="C">Abdullah bin Abdul Muttalib and Aminah bint Wahab</li>
+            <li data-opt="D">Abu Talib and Haleema Sa'diyah</li>
+          </ul>
+          <p class="exp">His father was Abdullah bin Abdul Muttalib and his mother was Aminah bint Wahab.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">At what age did the incident of the Splitting of the Chest (Shaq-e-Sadr) occur during the childhood of the Holy Prophet (ﷺ)?</p>
+          <ul>
+            <li data-opt="A">5 years old</li>
+            <li data-opt="B">12 years old</li>
+            <li data-opt="C">3 years old</li>
+            <li data-opt="D">8 years old</li>
+          </ul>
+          <p class="exp">When the Holy Prophet (ﷺ) was 5 years old, an angel came, split his chest, and removed a blood clot from his heart.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What action did Hazrat Haleema (R.A.) take immediately after the incident of the Splitting of the Chest?</p>
+          <ul>
+            <li data-opt="A">She took him to Madinah to visit his uncles</li>
+            <li data-opt="B">She took him to Syria on a trade caravan</li>
+            <li data-opt="C">She handed him over to his grandfather Abdul Muttalib</li>
+            <li data-opt="D">She took him back to his home and returned him to his mother</li>
+          </ul>
+          <p class="exp">Following the incident of the Splitting of the Chest at age five, Hazrat Haleema (R.A.) returned the Prophet (ﷺ) safely to his mother in Makkah.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">How old was Prophet Muhammad (ﷺ) when the Quraish rebuilt the damaged Ka'bah and disputed over placing the Black Stone (Hajr-e-Aswad)?</p>
+          <ul>
+            <li data-opt="A">40 years old</li>
+            <li data-opt="B">30 years old</li>
+            <li data-opt="C">35 years old</li>
+            <li data-opt="D">25 years old</li>
+          </ul>
+          <p class="exp">The dispute over placing the Hajr-e-Aswad during the reconstruction of the Ka'bah occurred when the Prophet (ﷺ) was 35 years old.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">How did the Holy Prophet (ﷺ) resolve the dispute among the Quraish chiefs regarding the placement of Hajr-e-Aswad?</p>
+          <ul>
+            <li data-opt="A">He allowed the eldest chief of Banu Abd al-Dar to place it alone</li>
+            <li data-opt="B">He postponed the placement until the next pilgrimage season</li>
+            <li data-opt="C">He placed the stone on a sheet, asked all tribal chiefs to lift its corners together, and then fixed it with his own noble hands</li>
+            <li data-opt="D">He cast lots among the four major clans</li>
+          </ul>
+          <p class="exp">By having all tribal chiefs hold the edges of a sheet carrying the Hajr-e-Aswad and placing it in position himself, the Prophet (ﷺ) ensured every tribe shared the honor and averted bloodshed.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Which of the following four major events occurred during the Holy Prophet's (ﷺ) life BEFORE prophethood?</p>
+          <ul>
+            <li data-opt="A">Splitting of Chest, Hilf-ul-Fudool, Marriage with Khadijah (R.A.), Fixing of Black Stone</li>
+            <li data-opt="B">First Revelation, Secret Preaching, Conquest of Makkah, Last Sermon</li>
+            <li data-opt="C">Migration to Ethiopia, Boycott of Banu Hashim, Isra &amp; Mi'raj, Charter of Madinah</li>
+            <li data-opt="D">Bai't-e-Rizwan, Muwakhat, Battle of Badr, Journey to Taif</li>
+          </ul>
+          <p class="exp">The pre-prophethood milestones highlighted in the Seerah outline are the Splitting of the Chest, Hilf-ul-Fudool, Marriage with Khadijah (R.A.), and Fixing of the Black Stone.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">For how many years did the Holy Prophet (ﷺ) conduct secret preaching in Makkah after the first revelation?</p>
+          <ul>
+            <li data-opt="A">First 1 year</li>
+            <li data-opt="B">First 2 years</li>
+            <li data-opt="C">First 3 years</li>
+            <li data-opt="D">First 5 years</li>
+          </ul>
+          <p class="exp">After receiving the first revelation, the Holy Prophet (ﷺ) invited people to Islam secretly during the first 3 years before proclaiming the message openly.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">When did the First Migration to Ethiopia (Habsha) take place, and who led the emigrants?</p>
+          <ul>
+            <li data-opt="A">6th Nabvi, led by Hazrat Jafar bin Abi Talib (R.A.)</li>
+            <li data-opt="B">7th Nabvi, led by Hazrat Hamza (R.A.)</li>
+            <li data-opt="C">5th Nabvi, led by Hazrat Usman Ghani (R.A.)</li>
+            <li data-opt="D">4th Nabvi, led by Hazrat Abu Bakr (R.A.)</li>
+          </ul>
+          <p class="exp">The First Migration to Ethiopia took place in the 5th year of Prophethood (Nabvi) under the leadership of Hazrat Usman Ghani (R.A.).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">How many Muslims participated in the First Migration to Ethiopia in 5th Nabvi?</p>
+          <ul>
+            <li data-opt="A">40 men and 10 women</li>
+            <li data-opt="B">15 men and 5 women</li>
+            <li data-opt="C">83 men and 18 women</li>
+            <li data-opt="D">12 men and 4 women</li>
+          </ul>
+          <p class="exp">The first group of emigrants to Ethiopia consisted of 12 men and 4 women led by Hazrat Usman Ghani (R.A.).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Who led the Second Migration to Ethiopia in the 6th year of Prophethood, and how many emigrants were in that group?</p>
+          <ul>
+            <li data-opt="A">Hazrat Jafar bin Abi Talib (R.A.) with 83 men and 18 women</li>
+            <li data-opt="B">Hazrat Umar bin Khattab (R.A.) with 50 men and 12 women</li>
+            <li data-opt="C">Hazrat Zubair bin Awwam (R.A.) with 70 men and 15 women</li>
+            <li data-opt="D">Hazrat Usman Ghani (R.A.) with 12 men and 4 women</li>
+          </ul>
+          <p class="exp">The Second Migration to Ethiopia took place in 6th Nabvi and comprised 83 men and 18 women led by Hazrat Jafar bin Abi Talib (R.A.).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">Which two prominent Makkan figures accepted Islam shortly before the Boycott of Banu Hashim, greatly strengthening the Muslim community?</p>
+          <ul>
+            <li data-opt="A">Hazrat Salman Farsi (R.A.) and Hazrat Bilal (R.A.)</li>
+            <li data-opt="B">Hazrat Abu Sufyan (R.A.) and Hazrat Ikrimah (R.A.)</li>
+            <li data-opt="C">Hazrat Hamza (R.A.) and Hazrat Umar (R.A.)</li>
+            <li data-opt="D">Hazrat Khalid bin Walid (R.A.) and Hazrat Amr bin Al-As (R.A.)</li>
+          </ul>
+          <p class="exp">The conversion of Hazrat Hamza (R.A.) and Hazrat Umar (R.A.), alongside the King of Habsha's refusal to hand over the Muslim emigrants, alarmed the Quraish into imposing the boycott.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Which two clans were targeted by the Quraish's total social and economic boycott?</p>
+          <ul>
+            <li data-opt="A">Banu Bakr and Banu Khuza'a</li>
+            <li data-opt="B">Banu Hashim and Banu Muttalib</li>
+            <li data-opt="C">Banu Umayyah and Banu Makhzum</li>
+            <li data-opt="D">Banu Aus and Banu Khazraj</li>
+          </ul>
+          <p class="exp">The Quraish imposed a complete social and economic boycott against the Prophet (ﷺ) and his family clans, Banu Hashim and Banu Muttalib.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Where did the Quraish hang the written agreement of the boycott against Banu Hashim and Banu Muttalib?</p>
+          <ul>
+            <li data-opt="A">Inside the Ka'bah</li>
+            <li data-opt="B">At Dar-un-Nadwah</li>
+            <li data-opt="C">On Mount Safa</li>
+            <li data-opt="D">At the gates of Shi'ab-e-Abi Talib</li>
+          </ul>
+          <p class="exp">To give the boycott pact maximum sanctity and binding force, the Quraish hung the written document inside the Ka'bah.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">For how long did the Boycott of Banu Hashim in Shi'ab-e-Abi Talib last?</p>
+          <ul>
+            <li data-opt="A">About one year (7th to 8th Nabvi)</li>
+            <li data-opt="B">About five years (5th Nabvi to 10th Nabvi)</li>
+            <li data-opt="C">About three years (7th Nabvi to 10th Nabvi)</li>
+            <li data-opt="D">About two years (8th to 10th Nabvi)</li>
+          </ul>
+          <p class="exp">The boycott in the valley of Shi'ab-e-Abi Talib lasted for approximately three years, from 7th Nabvi to 10th Nabvi.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Who took the initiative to end the Boycott of Banu Hashim by personally approaching and convincing five people?</p>
+          <ul>
+            <li data-opt="A">Mut'im bin Adi</li>
+            <li data-opt="B">Hisham</li>
+            <li data-opt="C">Waraqah bin Nawfal</li>
+            <li data-opt="D">Suhayl bin Amr</li>
+          </ul>
+          <p class="exp">As noted in the Seerah slides, Hisham resolved to end the unjust boycott, personally approached and convinced five individuals, and together they succeeded in terminating it.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What are the two distinct stages of the Night Journey of the Holy Prophet (ﷺ)?</p>
+          <ul>
+            <li data-opt="A">Al-Hijrah and Al-Muwakhat</li>
+            <li data-opt="B">Al-Fath and Al-Umrah</li>
+            <li data-opt="C">Al-Qiyam and Al-Wuquf</li>
+            <li data-opt="D">Al-Isra (Masjid-e-Haram to Masjid-e-Aqsa) and Al-Mi'raj (Masjid-e-Aqsa to the heavens)</li>
+          </ul>
+          <p class="exp">Al-Isra refers to the nocturnal journey from Masjid-e-Haram in Makkah to Masjid-e-Aqsa in Jerusalem, while Al-Mi'raj refers to the ascension from Masjid-e-Aqsa through the heavens.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">During Al-Mi'raj, which Prophet did the Holy Prophet (ﷺ) meet on the sixth heaven?</p>
+          <ul>
+            <li data-opt="A">Hazrat Ibrahim (A.S.)</li>
+            <li data-opt="B">Hazrat Haroon (A.S.)</li>
+            <li data-opt="C">Hazrat Moosa (A.S.)</li>
+            <li data-opt="D">Hazrat Yusuf (A.S.)</li>
+          </ul>
+          <p class="exp">The sequence of Prophets met across the seven skies is: 1st Adam, 2nd Esa, 3rd Yusuf, 4th Idrees, 5th Haroon, 6th Moosa, and 7th Ibrahim (peace be upon them all).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Which Prophet did the Holy Prophet (ﷺ) meet on the seventh heaven during Al-Mi'raj?</p>
+          <ul>
+            <li data-opt="A">Hazrat Ibrahim (A.S.)</li>
+            <li data-opt="B">Hazrat Moosa (A.S.)</li>
+            <li data-opt="C">Hazrat Idrees (A.S.)</li>
+            <li data-opt="D">Hazrat Adam (A.S.)</li>
+          </ul>
+          <p class="exp">On the seventh heaven during Al-Mi'raj, the Holy Prophet (ﷺ) met Hazrat Ibrahim (A.S.).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Which of the following are the three special gifts bestowed upon the Holy Prophet (ﷺ) and his Ummah during Al-Mi'raj?</p>
+          <ul>
+            <li data-opt="A">Five daily prayers (equal to reward of 50), last two verses of Surah Al-Baqarah, and forgiveness of sins except Shirk</li>
+            <li data-opt="B">The Charter of Madinah, Qibla change, and permission for Jihad</li>
+            <li data-opt="C">Surah Al-Fatihah, Ayatul Kursi, and Surah Al-Ikhlas</li>
+            <li data-opt="D">Zakat, Fasting in Ramadan, and Hajj</li>
+          </ul>
+          <p class="exp">During Al-Mi'raj, Allah gifted five daily prayers (carrying the reward of fifty), the final two verses of Surah Al-Baqarah, and the promise to forgive the Ummah's sins other than Shirk.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In which cave did the Holy Prophet (ﷺ) and Hazrat Abu Bakr (R.A.) take shelter during the migration to Madinah?</p>
+          <ul>
+            <li data-opt="A">Cave Uhud</li>
+            <li data-opt="B">Cave Hira</li>
+            <li data-opt="C">Cave Taif</li>
+            <li data-opt="D">Cave Sawr (Thawr)</li>
+          </ul>
+          <p class="exp">During the Hijrah to Madinah after escaping the Quraish assassination conspiracy, the Prophet (ﷺ) stayed in Cave Sawr before proceeding to Quba and Madinah.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">At whose house did the Holy Prophet (ﷺ) stay upon arriving in Madinah?</p>
+          <ul>
+            <li data-opt="A">Hazrat Sa'd bin Mu'adh (R.A.)</li>
+            <li data-opt="B">Hazrat Abu Ayyub Ansari (R.A.)</li>
+            <li data-opt="C">Hazrat Anas bin Malik (R.A.)</li>
+            <li data-opt="D">Hazrat Abdullah bin Ubayy</li>
+          </ul>
+          <p class="exp">After receiving a warm welcome in Madinah, the Holy Prophet (ﷺ) stayed at the house of Hazrat Abu Ayyub Ansari (R.A.).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Which two fundamental challenges did the Holy Prophet (ﷺ) immediately address upon migrating to Madinah?</p>
+          <ul>
+            <li data-opt="A">Agricultural irrigation and foreign trade</li>
+            <li data-opt="B">The Survival Problem (solved via Muwakhat/Brotherhood) and the Security Problem (solved via the Charter of Madinah)</li>
+            <li data-opt="C">Compilation of the Quran and codification of Hadith</li>
+            <li data-opt="D">Taxation of non-Muslims and construction of fortresses</li>
+          </ul>
+          <p class="exp">In Madinah, the Prophet (ﷺ) solved the economic/social Survival Problem through Muwakhat (Brotherhood) and the Security Problem through the Charter of Madinah.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">According to the Charter of Madinah (Meesaq-e-Madinah), who was designated as the final authority to resolve any dispute arising between the signatory parties?</p>
+          <ul>
+            <li data-opt="A">The governor of Syria</li>
+            <li data-opt="B">A council of Quraish elders</li>
+            <li data-opt="C">Muhammad (ﷺ), the Messenger of Allah</li>
+            <li data-opt="D">The eldest tribal chief of Banu Aus</li>
+          </ul>
+          <p class="exp">A core clause of the Charter of Madinah stipulated that any dispute arising between the parties would be referred to Muhammad (ﷺ), the Messenger of Allah.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">Which of the following was an explicit condition of the Charter of Madinah?</p>
+          <ul>
+            <li data-opt="A">All non-Muslim tribes must convert to Islam within one year</li>
+            <li data-opt="B">The Quraish of Makkah shall be granted free refuge inside Madinah</li>
+            <li data-opt="C">The traditional system of blood-money (Diyah) is completely abolished</li>
+            <li data-opt="D">Each party shall keep to its own faith, and if Madinah is attacked, both parties will jointly defend it</li>
+          </ul>
+          <p class="exp">The Charter guaranteed religious freedom ('each party shall keep to its own faith'), prohibited refuge to Quraish, retained blood-money, and mandated joint defense of Madinah.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">When did the Battle of Badr take place, and what was the numerical strength of the Muslim army?</p>
+          <ul>
+            <li data-opt="A">Ramadan 2 AH with 313 Muslims</li>
+            <li data-opt="B">Shawwal 5 AH with 3,000 Muslims</li>
+            <li data-opt="C">Shawwal 3 AH with 700 Muslims</li>
+            <li data-opt="D">Rajab 9 AH with 10,000 Muslims</li>
+          </ul>
+          <p class="exp">The Battle of Badr occurred in Ramadan 2 AH, where 313 Muslims (with 2 horses and 70 camels) faced 1,000 disbelievers (with 300 horses and 700 camels).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What were the casualties and outcomes of the Battle of Badr?</p>
+          <ul>
+            <li data-opt="A">70 Muslims martyred; 14 disbelievers killed</li>
+            <li data-opt="B">20 Muslims martyred; 100 disbelievers killed and 50 captured</li>
+            <li data-opt="C">14 Muslims martyred; 30 disbelievers killed and 14 captured</li>
+            <li data-opt="D">14 Muslims martyred; 70 disbelievers killed and 70 captured</li>
+          </ul>
+          <p class="exp">In the Battle of Badr, 14 Muslims achieved martyrdom, while 70 disbelievers were killed and 70 were taken prisoner.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">In the Battle of Uhud (Shawwal 3 AH), why did the Muslim army decrease from 1,000 to 700 soldiers before the battle began?</p>
+          <ul>
+            <li data-opt="A">300 soldiers were stationed at Badr</li>
+            <li data-opt="B">300 hypocrites deserted the Muslim army</li>
+            <li data-opt="C">300 soldiers lacked weapons and mounts</li>
+            <li data-opt="D">300 soldiers were sent back to guard Madinah</li>
+          </ul>
+          <p class="exp">The Muslim army initially marched out with 1,000 men, but 300 hypocrites withdrew, leaving 700 Muslims to face 3,000 disbelievers.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">How many archers were stationed by the Holy Prophet (ﷺ) on Mount Rumat during the Battle of Uhud, and how many Muslims were martyred in that battle?</p>
+          <ul>
+            <li data-opt="A">70 archers; 50 Muslims martyred</li>
+            <li data-opt="B">40 archers; 50 Muslims martyred</li>
+            <li data-opt="C">100 archers; 14 Muslims martyred</li>
+            <li data-opt="D">50 archers; 70 Muslims martyred including Hazrat Hamza (R.A.)</li>
+          </ul>
+          <p class="exp">Fifty archers were placed on Mount Rumat to guard the rear pass; during the Battle of Uhud, the Prophet (ﷺ) was wounded and 70 Muslims, including Hazrat Hamza (R.A.), were martyred.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Which Jewish tribe incited the Quraish and allied tribes to attack Madinah in the Battle of Khandaq (Ahzab) in Shawwal 5 AH?</p>
+          <ul>
+            <li data-opt="A">Banu Khuza'a</li>
+            <li data-opt="B">Banu Nadhir</li>
+            <li data-opt="C">Banu Qurayzah</li>
+            <li data-opt="D">Banu Qaynuqa</li>
+          </ul>
+          <p class="exp">Banu Nadhir incited the Quraish and other Arabian tribes to form a confederacy of 10,000 troops against 3,000 Muslims in Shawwal 5 AH.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Who suggested digging a trench around Madinah during the Battle of Ahzab, and how did the one-month siege end?</p>
+          <ul>
+            <li data-opt="A">Hazrat Salman Farsi (R.A.); ended by a divine windstorm</li>
+            <li data-opt="B">Hazrat Sa'd bin Mu'adh (R.A.); ended by heavy rainfall</li>
+            <li data-opt="C">Hazrat Umar (R.A.); ended by a peace treaty</li>
+            <li data-opt="D">Hazrat Ali (R.A.); ended by a single combat duel</li>
+          </ul>
+          <p class="exp">Hazrat Salman Farsi (R.A.) suggested digging the trench; after a month-long siege, Allah sent a fierce windstorm that scattered the confederate army without major bloodshed.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In which Hijri year and month did the Holy Prophet (ﷺ) set out with 1,400 companions for Umrah, leading to the Treaty of Hudaibiyah?</p>
+          <ul>
+            <li data-opt="A">Rajab 8 AH</li>
+            <li data-opt="B">Muharram 7 AH</li>
+            <li data-opt="C">Ramadan 5 AH</li>
+            <li data-opt="D">Zul-Qa'ad 6 AH</li>
+          </ul>
+          <p class="exp">In Zul-Qa'ad 6 AH, after seeing a dream of performing Umrah, the Prophet (ﷺ) departed for Makkah with 1,400 companions, resulting in Bai't-e-Rizwan and the Treaty of Hudaibiyah.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Which of the following was a key stipulation of the Treaty of Hudaibiyah?</p>
+          <ul>
+            <li data-opt="A">Arabian tribes were prohibited from allying with either side</li>
+            <li data-opt="B">War between Muslims and Quraish would be suspended for ten years</li>
+            <li data-opt="C">Muslims would perform Umrah immediately for seven days</li>
+            <li data-opt="D">Any follower of Muhammad (ﷺ) returning to Quraish would be sent back to Madinah</li>
+          </ul>
+          <p class="exp">The Treaty of Hudaibiyah established a ten-year truce, postponed Umrah to the following year (for three days with sheathed swords), and allowed tribes to ally freely.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">Following the Treaty of Hudaibiyah, which tribes allied with the Quraish and the Muslims respectively?</p>
+          <ul>
+            <li data-opt="A">Banu Thaqif allied with Quraish, and Banu Hawazin allied with Muslims</li>
+            <li data-opt="B">Banu Nadhir allied with Quraish, and Banu Hashim allied with Muslims</li>
+            <li data-opt="C">Banu Khuza'a allied with Quraish, and Banu Bakr allied with Muslims</li>
+            <li data-opt="D">Banu Bakr allied with Quraish, and Banu Khuza'a allied with Muslims</li>
+          </ul>
+          <p class="exp">Under the free-alliance clause of Hudaibiyah, Banu Bakr allied with the Quraish while Banu Khuza'a allied with the Muslims.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What event directly triggered the Conquest of Makkah in Ramadan 8 AH?</p>
+          <ul>
+            <li data-opt="A">Quraish refused to allow Muslims to trade in Syria</li>
+            <li data-opt="B">The Quraish-backed tribe Banu Bakr violated the Treaty of Hudaibiyah</li>
+            <li data-opt="C">Quraish attacked the mosque at Quba</li>
+            <li data-opt="D">The Romans invaded northern Arabia</li>
+          </ul>
+          <p class="exp">The Conquest of Makkah occurred in Ramadan 8 AH because the Quraish-backed Banu Bakr violated the truce of Hudaibiyah against Banu Khuza'a.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">How many companions accompanied the Holy Prophet (ﷺ) during the Conquest of Makkah, and how many idols were cleared from the Ka'bah?</p>
+          <ul>
+            <li data-opt="A">12,000 companions; 240 idols</li>
+            <li data-opt="B">10,000 companions; 360 idols</li>
+            <li data-opt="C">3,000 companions; 120 idols</li>
+            <li data-opt="D">1,400 companions; 300 idols</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) entered Makkah peacefully with 10,000 companions, proclaimed general amnesty, and cleansed the Ka'bah of 360 idols.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">When did the Battle of Tabuk take place, and which companion was especially noted for his remarkable financial generosity during its preparation?</p>
+          <ul>
+            <li data-opt="A">Rajab 9 AH; Hazrat Usman (R.A.)</li>
+            <li data-opt="B">Shawwal 8 AH; Hazrat Umar (R.A.)</li>
+            <li data-opt="C">Ramadan 8 AH; Hazrat Ali (R.A.)</li>
+            <li data-opt="D">Zul-Hijjah 9 AH; Hazrat Abu Bakr (R.A.)</li>
+          </ul>
+          <p class="exp">In Rajab 9 AH, the Prophet (ﷺ) mobilized Muslims against a potential Roman threat; Hazrat Usman (R.A.) contributed with extraordinary generosity, and the Romans withdrew without battle.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In which year was Hajj made obligatory on Muslims, and who led the 300 Muslims who performed Hajj that year?</p>
+          <ul>
+            <li data-opt="A">8th Hijrah, led by Hazrat Umar (R.A.)</li>
+            <li data-opt="B">10th Hijrah, led by Hazrat Ali (R.A.)</li>
+            <li data-opt="C">9th Hijrah, led by Hazrat Abu Bakr Siddiq (R.A.)</li>
+            <li data-opt="D">7th Hijrah, led by Hazrat Usman (R.A.)</li>
+          </ul>
+          <p class="exp">Hajj was ordained in 9 AH, and 300 Muslims performed it under the leadership of Hazrat Abu Bakr Siddiq (R.A.) before the Prophet's (ﷺ) Farewell Hajj in 10 AH.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">On what exact date, place, and time did the Holy Prophet (ﷺ) deliver his Last Sermon (Khutbah Hajjat-ul-Wida)?</p>
+          <ul>
+            <li data-opt="A">9th Zul-Hajj at Arafat before Zuhr prayer</li>
+            <li data-opt="B">8th Zul-Hajj at Muzdalifah after Maghrib prayer</li>
+            <li data-opt="C">10th Zul-Hajj at Mina after Fajr prayer</li>
+            <li data-opt="D">12th Zul-Hajj inside Masjid-al-Haram after Asr prayer</li>
+          </ul>
+          <p class="exp">The Holy Prophet (ﷺ) delivered his Last Sermon on the 9th of Zul-Hajj (10 AH) at the plain of Arafat before the Zuhr prayer.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">According to the Last Sermon of the Holy Prophet (ﷺ), what is the sole criterion of superiority between an Arab and a non-Arab?</p>
+          <ul>
+            <li data-opt="A">Piety (Taqwa)</li>
+            <li data-opt="B">Lineage and tribal nobility</li>
+            <li data-opt="C">Wealth and social status</li>
+            <li data-opt="D">Physical strength and eloquence</li>
+          </ul>
+          <p class="exp">In his Last Sermon, the Prophet (ﷺ) declared that an Arab has no superiority over a non-Arab nor a non-Arab over an Arab except by piety (Taqwa).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What principle of criminal and moral responsibility did the Holy Prophet (ﷺ) proclaim in his Last Sermon?</p>
+          <ul>
+            <li data-opt="A">Past blood feuds of Jahiliyyah may be settled through retaliation</li>
+            <li data-opt="B">Elders bear legal responsibility for the debts of younger relatives</li>
+            <li data-opt="C">Everyone is responsible for his own deeds; neither a son is responsible for his father's crime nor a father for his son's</li>
+            <li data-opt="D">A tribe is collectively responsible for the offense of any of its members</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) established individual accountability: 'Everyone is responsible for one's own deeds. Neither the son is responsible for the crime of his father, nor the father for the crime of his son.'</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">Which Quranic verse was revealed to the Holy Prophet (ﷺ) immediately after he finished delivering the Last Sermon?</p>
+          <ul>
+            <li data-opt="A">Surah An-Nasr: 1–3</li>
+            <li data-opt="B">Surah Al-Baqarah: 285–286</li>
+            <li data-opt="C">Surah Al-Ma'idah: 3 ('This day I have perfected your religion for you...')</li>
+            <li data-opt="D">Surah Al-Alaq: 1–5</li>
+          </ul>
+          <p class="exp">After concluding the Last Sermon, Surah Al-Ma'idah (5:3) was revealed: 'الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الْإِسْلَامَ دِينًا'.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">On what date did the Holy Prophet (ﷺ) pass away from this mortal world, and in whose house did he spend the final week of his life?</p>
+          <ul>
+            <li data-opt="A">12th Rabi-ul-Awwal, 11 AH in the house of Hazrat Ayesha (R.A.)</li>
+            <li data-opt="B">9th Rabi-ul-Awwal, 10 AH in the house of Hazrat Hafsah (R.A.)</li>
+            <li data-opt="C">1st Muharram, 11 AH in the house of Hazrat Fatimah (R.A.)</li>
+            <li data-opt="D">27th Ramadan, 11 AH in the house of Hazrat Umm Salama (R.A.)</li>
+          </ul>
+          <p class="exp">The Holy Prophet (ﷺ) spent the final week of his illness in the house of Hazrat Ayesha (R.A.) and passed away on the 12th of Rabi-ul-Awwal in 11 AH.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Whom did the Holy Prophet (ﷺ) appoint to lead the congregational prayers during the final days of his illness, and what two matters did he especially emphasize before his demise?</p>
+          <ul>
+            <li data-opt="A">Hazrat Abu Bakr (R.A.); emphasized taking care of prayers and fulfilling the rights of slaves</li>
+            <li data-opt="B">Hazrat Ali (R.A.); emphasized fasting and Hajj</li>
+            <li data-opt="C">Hazrat Usman (R.A.); emphasized trade ethics and inheritance</li>
+            <li data-opt="D">Hazrat Umar (R.A.); emphasized Jihad and Zakat</li>
+          </ul>
+          <p class="exp">During his final illness, the Prophet (ﷺ) appointed Hazrat Abu Bakr (R.A.) to lead congregational prayers and repeatedly emphasized guarding prayers and fulfilling the rights of slaves.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Which two titles were bestowed upon the Holy Prophet (ﷺ) by the people of Makkah even before his prophethood due to his spotless integrity?</p>
+          <ul>
+            <li data-opt="A">Al-Faruq and As-Siddiq</li>
+            <li data-opt="B">Al-Amin (the Trustworthy) and As-Sadiq (the Truthful)</li>
+            <li data-opt="C">Dhun-Nurayn and Asadullah</li>
+            <li data-opt="D">Sayyid-ush-Shuhada and Saifullah</li>
+          </ul>
+          <p class="exp">Long before prophethood, the Prophet (ﷺ) was universally known in Makkah as Al-Amin (the Trustworthy) and As-Sadiq (the Truthful).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What ruling regarding a wife's use of her husband's wealth did the Holy Prophet (ﷺ) state in his Last Sermon?</p>
+          <ul>
+            <li data-opt="A">She has no right to maintenance from her husband</li>
+            <li data-opt="B">She may distribute half of his wealth in charity freely</li>
+            <li data-opt="C">She may lend his property to relatives without informing him</li>
+            <li data-opt="D">It is not permissible for a woman to give anything from the wealth of her husband without his consent</li>
+          </ul>
+          <p class="exp">In the Last Sermon, while affirming mutual rights of spouses and gentle treatment of women, the Prophet (ﷺ) noted that a woman may not give away from her husband's wealth without his consent.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What directive regarding slaves/servants did the Holy Prophet (ﷺ) issue in the Last Sermon?</p>
+          <ul>
+            <li data-opt="A">Assign them double labor during travel</li>
+            <li data-opt="B">Feed them what you yourselves eat and dress them in what you yourselves wear</li>
+            <li data-opt="C">Keep them separate from household meals</li>
+            <li data-opt="D">Exempt them from all religious duties</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) instructed believers in the Last Sermon: 'Feed your slaves what you eat and dress them what you yourselves wear.'</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What two purposes motivated the Holy Prophet (ﷺ) to widely announce his intention to perform Hajj in 10 AH?</p>
+          <ul>
+            <li data-opt="A">To negotiate a new trade pact with Makkah and count the Muslim population</li>
+            <li data-opt="B">To personally teach the procedure of Hajj to all Muslims and deliver a comprehensive summary of Islam in a sermon</li>
+            <li data-opt="C">To rebuild the Ka'bah and expand Masjid-al-Haram</li>
+            <li data-opt="D">To collect Zakat from all tribes and appoint governors</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) invited all Muslims to join him in 10 AH for two purposes: to demonstrate the practical rites of Hajj and to present a concise summary of Islam's teachings.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">How did the Holy Prophet (ﷺ) react when his audience at Arafat testified that he had conveyed the message of Allah?</p>
+          <ul>
+            <li data-opt="A">He ordered scribes to write down the names of all attendees</li>
+            <li data-opt="B">He asked Hazrat Bilal (R.A.) to recite Surah Al-Fatihah</li>
+            <li data-opt="C">He lifted his forefinger towards the sky and said, 'O Allah! You are my witness'</li>
+            <li data-opt="D">He prostrated on the ground for an hour</li>
+          </ul>
+          <p class="exp">When the congregation answered 'We will give witness that you conveyed the message of Allah,' the Prophet (ﷺ) raised his forefinger toward the sky and said, 'O Allah! You are my witness.'</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What was the stance of the Holy Prophet (ﷺ) toward usury (Riba) and pre-Islamic practices of ignorance (Jahiliyyah) in the Last Sermon?</p>
+          <ul>
+            <li data-opt="A">Interest was permitted only on commercial loans</li>
+            <li data-opt="B">All practices of the days of ignorance were declared under his feet, and usury/interest was strictly forbidden</li>
+            <li data-opt="C">Only tribal blood feuds were suspended for five years</li>
+            <li data-opt="D">Existing interest contracts could continue until paid off</li>
+          </ul>
+          <p class="exp">In the Last Sermon, the Prophet (ﷺ) abolished all customs of the Days of Ignorance (Jahiliyyah) and declared usury/interest strictly forbidden.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What key benefit did the Treaty of Hudaibiyah bring to the Muslim community despite appearing restrictive at first glance?</p>
+          <ul>
+            <li data-opt="A">The Quraish implicitly recognized the leadership of the Prophet (ﷺ), Muslims formed tribal alliances, and Islam could be preached without fear of conflict</li>
+            <li data-opt="B">Muslims gained immediate control over Makkah's trade caravans</li>
+            <li data-opt="C">The Quraish immediately embraced Islam en masse</li>
+            <li data-opt="D">The Romans agreed to pay tribute to Madinah</li>
+          </ul>
+          <p class="exp">The Treaty of Hudaibiyah brought peace that allowed Muslims to preach Islam freely, make alliances with Arab tribes, and gain formal recognition of the Prophet's (ﷺ) leadership.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">In the Charter of Madinah, what was agreed regarding the status of Madinah itself?</p>
+          <ul>
+            <li data-opt="A">Madinah shall be regarded as sacred by all parties, with all bloodshed forbidden therein</li>
+            <li data-opt="B">Only Muslims could own land inside Madinah</li>
+            <li data-opt="C">Madinah would be divided into separate walled cities</li>
+            <li data-opt="D">Madinah would pay annual tribute to Makkah</li>
+          </ul>
+          <p class="exp">The Charter of Madinah declared Madinah a sacred sanctuary (Haram) for all signatories, prohibiting internal bloodshed.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What was the ratio of Muslim fighters to disbelieving fighters in the Battle of Badr?</p>
+          <ul>
+            <li data-opt="A">3,000 Muslims vs. 10,000 disbelievers</li>
+            <li data-opt="B">313 Muslims vs. 1,000 disbelievers</li>
+            <li data-opt="C">1,400 Muslims vs. 4,000 disbelievers</li>
+            <li data-opt="D">700 Muslims vs. 3,000 disbelievers</li>
+          </ul>
+          <p class="exp">At Badr (Ramadan 2 AH), 313 Muslims faced an army of 1,000 disbelievers.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What was the ratio of Muslim fighters to disbelieving fighters in the Battle of Khandaq (Trench)?</p>
+          <ul>
+            <li data-opt="A">10,000 Muslims vs. 30,000 disbelievers</li>
+            <li data-opt="B">700 Muslims vs. 3,000 disbelievers</li>
+            <li data-opt="C">313 Muslims vs. 1,000 disbelievers</li>
+            <li data-opt="D">3,000 Muslims vs. 10,000 disbelievers</li>
+          </ul>
+          <p class="exp">In the Battle of Khandaq/Ahzab (Shawwal 5 AH), 3,000 Muslims defended Madinah against a confederate army of 10,000 disbelievers.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What hardships did Banu Hashim and Banu Muttalib endure during their three-year confinement in Shi'ab-e-Abi Talib?</p>
+          <ul>
+            <li data-opt="A">Their homes in Madinah were confiscated</li>
+            <li data-opt="B">They were forced to pay double taxes to Quraish</li>
+            <li data-opt="C">They were exiled to Ethiopia for three years</li>
+            <li data-opt="D">Food supplies were cut off, forcing them to eat leaves of trees and animal skins while children cried from hunger</li>
+          </ul>
+          <p class="exp">During the boycott in Shi'ab-e-Abi Talib, provisions were blocked so severely that people ate tree leaves and animal skins, and the cries of hungry children were heard outside.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">Which event immediately followed the end of the Boycott of Banu Hashim in 10th Nabvi?</p>
+          <ul>
+            <li data-opt="A">The Battle of Badr</li>
+            <li data-opt="B">The Treaty of Hudaibiyah</li>
+            <li data-opt="C">The Year of Grief (عام الحزن) and the Journey to Taif</li>
+            <li data-opt="D">The Conquest of Makkah</li>
+          </ul>
+          <p class="exp">Following the lifting of the boycott in 10th Nabvi, the Prophet (ﷺ) experienced the Year of Grief (losing Hazrat Khadijah R.A. and Abu Talib) and undertook the Journey to Taif.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">During the Conquest of Makkah, what instruction did the Holy Prophet (ﷺ) give his army upon entering the city?</p>
+          <ul>
+            <li data-opt="A">Expel all non-Muslims from Makkah immediately</li>
+            <li data-opt="B">Confiscate all houses of Banu Umayyah</li>
+            <li data-opt="C">Execute all former leaders of Quraish</li>
+            <li data-opt="D">Do not fight unless attacked, and forgive enemies under general amnesty</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) entered Makkah with 10,000 companions without bloodshed, ordering no fighting unless attacked and granting general amnesty to former enemies.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What was the outcome of the Battle of Tabuk in Rajab 9 AH?</p>
+          <ul>
+            <li data-opt="A">The Muslims retreated due to extreme summer heat</li>
+            <li data-opt="B">No battle occurred because the Romans withdrew before confrontation, and peaceful treaties were signed</li>
+            <li data-opt="C">A fierce three-day battle took place on the Syrian border</li>
+            <li data-opt="D">The Quraish broke their alliance with Madinah</li>
+          </ul>
+          <p class="exp">At Tabuk (Rajab 9 AH), the Roman forces withdrew before engaging the Muslim army, so no battle occurred and peaceful treaties were concluded with local tribes.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Which two things did the Holy Prophet (ﷺ) state in his Last Sermon that Muslims must hold tightly to so they will never be misguided?</p>
+          <ul>
+            <li data-opt="A">The Book of Allah (Quran) [and his Sunnah]</li>
+            <li data-opt="B">Tribal unity and military strength</li>
+            <li data-opt="C">Wealth and political authority</li>
+            <li data-opt="D">Ancestral traditions and poetry</li>
+          </ul>
+          <p class="exp">In the Last Sermon, the Prophet (ﷺ) said: 'I have left among you the Book of Allah. If you hold it tightly, you will never be misguided.'</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">Which of the following is highlighted in the study material as a core moral lesson from the Prophet's (ﷺ) treatment of his enemies?</p>
+          <ul>
+            <li data-opt="A">He sought personal revenge after gaining power in Madinah</li>
+            <li data-opt="B">He refused to speak with non-Muslims</li>
+            <li data-opt="C">He cursed his enemies whenever they harmed him</li>
+            <li data-opt="D">Forgiveness was his nature, and he never cursed his enemies</li>
+          </ul>
+          <p class="exp">The concluding slides on lessons from the Seerah emphasize that forgiveness was his nature, he remained positive even at the lowest point, and he never cursed his enemies.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What does the Charter of Madinah state regarding the pre-existing system of blood-money (Diyah) and ransom/sacrifice?</p>
+          <ul>
+            <li data-opt="A">It would apply only to Quraish</li>
+            <li data-opt="B">The system of blood-money and sacrifice would continue</li>
+            <li data-opt="C">It would be replaced by exile</li>
+            <li data-opt="D">It would be suspended for ten years</li>
+          </ul>
+          <p class="exp">One of the main points of the Charter of Madinah was that the established system of blood-money and sacrifice would continue fairly among the tribes.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In the Treaty of Hudaibiyah, what weapons were Muslims permitted to carry when returning the next year for Umrah?</p>
+          <ul>
+            <li data-opt="A">Only shields without swords</li>
+            <li data-opt="B">Full armor, spears, and bows</li>
+            <li data-opt="C">No weapons of any kind</li>
+            <li data-opt="D">No arms except covered/sheathed swords</li>
+          </ul>
+          <p class="exp">The treaty stipulated that Muslims would perform Umrah the following year, stay no more than three days, and carry no arms except covered swords.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What happened at Hudaibiyah when the Quraish initially blocked the Muslims from entering Makkah?</p>
+          <ul>
+            <li data-opt="A">The Muslims migrated back to Ethiopia</li>
+            <li data-opt="B">The Quraish surrendered the keys of the Ka'bah</li>
+            <li data-opt="C">The Muslims immediately launched an assault on Makkah</li>
+            <li data-opt="D">The companions pledged allegiance to the Prophet (ﷺ) at Bai't-e-Rizwan</li>
+          </ul>
+          <p class="exp">When Quraish emissaries refused entry and rumors spread about Hazrat Usman (R.A.), the Prophet (ﷺ) took the pledge of Bai't-e-Rizwan from his companions.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">How many horses and camels did the 313 Muslims possess in the Battle of Badr?</p>
+          <ul>
+            <li data-opt="A">300 horses and 700 camels</li>
+            <li data-opt="B">2 horses and 70 camels</li>
+            <li data-opt="C">70 horses and 2 camels</li>
+            <li data-opt="D">10 horses and 100 camels</li>
+          </ul>
+          <p class="exp">In the Battle of Badr, the 313 Muslims had only 2 horses and 70 camels, whereas the 1,000 disbelievers had 300 horses and 700 camels.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Which uncle of the Holy Prophet (ﷺ) was martyred in the Battle of Uhud?</p>
+          <ul>
+            <li data-opt="A">Hazrat Abbas (R.A.)</li>
+            <li data-opt="B">Hazrat Hamza (R.A.)</li>
+            <li data-opt="C">Hazrat Harith (R.A.)</li>
+            <li data-opt="D">Abu Talib</li>
+          </ul>
+          <p class="exp">Hazrat Hamza (R.A.) was among the 70 Muslims martyred in the Battle of Uhud in Shawwal 3 AH.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">Which first stop did the Holy Prophet (ﷺ) make just outside Madinah during the Hijrah before entering the city center?</p>
+          <ul>
+            <li data-opt="A">Hudaibiyah</li>
+            <li data-opt="B">Taif</li>
+            <li data-opt="C">Quba</li>
+            <li data-opt="D">Tabuk</li>
+          </ul>
+          <p class="exp">During the Migration to Madinah, after leaving Cave Sawr, the Prophet (ﷺ) arrived at Quba before receiving a warm welcome in Madinah.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">In the sequence of Prophets met during Al-Mi'raj, which Prophet did the Holy Prophet (ﷺ) meet on the third heaven?</p>
+          <ul>
+            <li data-opt="A">Hazrat Yusuf (A.S.)</li>
+            <li data-opt="B">Hazrat Idrees (A.S.)</li>
+            <li data-opt="C">Hazrat Esa (A.S.)</li>
+            <li data-opt="D">Hazrat Haroon (A.S.)</li>
+          </ul>
+          <p class="exp">According to the Mi'raj slide, the Prophet (ﷺ) met Hazrat Adam on the 1st sky, Hazrat Esa on the 2nd, and Hazrat Yusuf (A.S.) on the 3rd sky.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Which Prophet did the Holy Prophet (ﷺ) meet on the fifth heaven during Al-Mi'raj?</p>
+          <ul>
+            <li data-opt="A">Hazrat Haroon (A.S.)</li>
+            <li data-opt="B">Hazrat Adam (A.S.)</li>
+            <li data-opt="C">Hazrat Moosa (A.S.)</li>
+            <li data-opt="D">Hazrat Idrees (A.S.)</li>
+          </ul>
+          <p class="exp">On the fourth heaven he met Hazrat Idrees (A.S.), and on the fifth heaven he met Hazrat Haroon (A.S.).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What does the Last Sermon teach regarding the property of a fellow Muslim?</p>
+          <ul>
+            <li data-opt="A">Only land is protected, while movable goods may be shared</li>
+            <li data-opt="B">Nothing belonging to his brother is lawful to a Muslim except what he gives willingly to him</li>
+            <li data-opt="C">It may be borrowed without asking in times of need</li>
+            <li data-opt="D">Debts need not be repaid if the lender is wealthy</li>
+          </ul>
+          <p class="exp">The Prophet (ﷺ) stated in the Last Sermon: 'Nothing of his brother is lawful to a Muslim except what he gives willingly to him. So do not do wrong.'</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ============ SUBJECT 2: UNDERSTANDING OF HOLY QURAN ============ -->
+    <div class="mcq-subject" data-subject="Understanding of Holy Quran">
+      <div class="mcq-topic" data-topic="Lesson 1">
+                <article class="mcq" data-answer="B">
+          <p class="q">In Lesson 1, what is the primary grammatical function of the Arabic pronoun 'هُوَ'?</p>
+          <ul>
+            <li data-opt="A">It denotes a first-person speaker (masculine or feminine)</li>
+            <li data-opt="B">It replaces the original name of a third-person masculine person or thing</li>
+            <li data-opt="C">It is used to address a male listener directly</li>
+            <li data-opt="D">It indicates possession for a third-person feminine noun</li>
+          </ul>
+          <p class="exp">In Unit 4, Lesson 1, 'هُوَ' (He/It) is explained as a third-person masculine pronoun used in place of the original name of a person or thing.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What is the key difference in meaning between 'هُوَ حَقٌّ' and 'هُوَ الْحَقُّ' according to Lesson 1?</p>
+          <ul>
+            <li data-opt="A">'هُوَ حَقٌّ' is past tense, whereas 'هُوَ الْحَقُّ' is future tense</li>
+            <li data-opt="B">There is no difference in meaning; 'الْـ' is purely decorative</li>
+            <li data-opt="C">'هُوَ حَقٌّ' is a general statement ('It is true'), while 'هُوَ الْحَقُّ' adds emphasis ('It alone is the Truth') due to 'الْـ'</li>
+            <li data-opt="D">'هُوَ حَقٌّ' refers to Allah, while 'هُوَ الْحَقُّ' refers to the Quran</li>
+          </ul>
+          <p class="exp">When the word following 'هُوَ' begins with 'الْـ' (Alif-Laam), it creates emphasis (تاکید), translated as 'ہی' (alone/indeed).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Besides 'and he is', what idiomatic (حالیہ / circumstantial) meaning does 'وَهُوَ' carry in Quranic verses such as 'وَهُوَ كَافِرٌ'?</p>
+          <ul>
+            <li data-opt="A">While he is / although he is</li>
+            <li data-opt="B">Because he is / since he is</li>
+            <li data-opt="C">Unless he is / except when he is</li>
+            <li data-opt="D">Before he was / until he is</li>
+          </ul>
+          <p class="exp">Lesson 1 highlights that 'وَهُوَ' frequently carries the circumstantial meaning 'جبکہ وہ / حالانکہ وہ' (while he is / although he is).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the correct translation of the Quranic phrase 'هُوَ أَهْلُ التَّقْوَى وَأَهْلُ الْمَغْفِرَةِ'?</p>
+          <ul>
+            <li data-opt="A">He is the Knower of the unseen and the witnessed</li>
+            <li data-opt="B">He is worthy of being feared (piety) and worthy of granting forgiveness</li>
+            <li data-opt="C">He is the First and the Last, the Apparent and the Hidden</li>
+            <li data-opt="D">He is the Creator of all things and Guardian over them</li>
+          </ul>
+          <p class="exp">In Lesson 1, 'أَهْلُ التَّقْوَى' means worthy of piety/fear, and 'أَهْلُ الْمَغْفِرَةِ' means worthy of forgiveness.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">How is the prefix 'فَ' translated when attached to 'هُوَ' as in 'فَهُوَ عَلَى نُورٍ'?</p>
+          <ul>
+            <li data-opt="A">And he is upon a light</li>
+            <li data-opt="B">Indeed he is upon a light</li>
+            <li data-opt="C">So/Then he is upon a light</li>
+            <li data-opt="D">Perhaps he is upon a light</li>
+          </ul>
+          <p class="exp">Lesson 1 states that 'فَ' means 'تو' (so/then), making 'فَهُوَ' mean 'تو وہ' (so he / then he).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">Which level of emphasis is formed when a sentence combines 'إِنَّ', a noun, 'لَـ' attached to 'هُوَ' ('لَهُوَ'), and a word with 'الْـ', such as 'وَإِنَّ اللَّهَ لَهُوَ الْعَزِيزُ الْحَكِيمُ'?</p>
+          <ul>
+            <li data-opt="A">First degree of emphasis</li>
+            <li data-opt="B">Second degree of emphasis</li>
+            <li data-opt="C">Fourth degree of emphasis (fourfold emphasis)</li>
+            <li data-opt="D">Third degree of emphasis</li>
+          </ul>
+          <p class="exp">Page 2 explains that adding 'إِنَّ' plus the emphatic 'لَـ' ('لَهُوَ') before 'الْـ' creates the fourth degree of emphasis (تاکید کا چوتھا درجہ).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What grammatical effect does the particle of simile 'كَـ' (حرفِ تشبیہ) have on the ending of the noun it precedes?</p>
+          <ul>
+            <li data-opt="A">It places a fathah (زبر) at the end of the noun</li>
+            <li data-opt="B">It places a kasrah (زیر) at the end of the noun</li>
+            <li data-opt="C">It removes the final letter of the noun</li>
+            <li data-opt="D">It places a dammah (پیش) at the end of the noun</li>
+          </ul>
+          <p class="exp">According to the rule box on Page 2, prefixing 'كَـ' (like/as) to a noun causes the final letter of that noun to take a kasrah (زیر), such as 'كَالسَّمَاءِ'.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">Based on the simile vocabulary in Lesson 1, what does 'كَالْعِهْنِ' mean?</p>
+          <ul>
+            <li data-opt="A">Like molten copper</li>
+            <li data-opt="B">Like decayed bones</li>
+            <li data-opt="C">Like scattered moths</li>
+            <li data-opt="D">Like carded wool</li>
+          </ul>
+          <p class="exp">In the simile chart on Page 2, 'الْعِهْنِ' means wool (روئی), so 'كَالْعِهْنِ' means 'like wool'.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">In Lesson 1, what is the meaning of the Quranic simile 'كَالْمُهْلِ'?</p>
+          <ul>
+            <li data-opt="A">Like molten copper/brass</li>
+            <li data-opt="B">Like a harvested/burnt crop</li>
+            <li data-opt="C">Like red leather/hide</li>
+            <li data-opt="D">Like baked pottery</li>
+          </ul>
+          <p class="exp">Page 2 defines 'كَالْمُهْلِ' as 'پگھلے تانبے کی طرح' (like molten copper/brass).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What does 'كَالصَّرِيمِ' mean in the Quranic simile list of Lesson 1?</p>
+          <ul>
+            <li data-opt="A">Like a harvested or burnt-out crop</li>
+            <li data-opt="B">Like cattle</li>
+            <li data-opt="C">Like a huge mountain</li>
+            <li data-opt="D">Like a lofty palace</li>
+          </ul>
+          <p class="exp">Page 2 translates 'كَالصَّرِيمِ' as 'کٹی کھیتی کی طرح' (like a harvested/burnt crop).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What is the meaning of the phrase 'ذٰلِكَ هُوَ الْخُسْرَانُ الْمُبِينُ'?</p>
+          <ul>
+            <li data-opt="A">That is the great bounty</li>
+            <li data-opt="B">That is the far-gone misguidance</li>
+            <li data-opt="C">That is the great attainment</li>
+            <li data-opt="D">That is the clear loss</li>
+          </ul>
+          <p class="exp">In Lesson 1 (Page 2), 'الْخُسْرَانُ الْمُبِينُ' means 'واضح خسارہ' (clear loss), reinforced by 'ذٰلِكَ هُوَ'.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">Which combination of Divine Attributes in Lesson 1 means 'He is the First and the Last, the Ascendant (Apparent) and the Intimate (Hidden)'?</p>
+          <ul>
+            <li data-opt="A">هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ</li>
+            <li data-opt="B">هُوَ التَّوَّابُ الرَّحِيمُ الْغَفُورُ الْوَدُودُ</li>
+            <li data-opt="C">هُوَ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ الْخَالِقُ</li>
+            <li data-opt="D">هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ</li>
+          </ul>
+          <p class="exp">Item 15 on Page 2 translates 'هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ' as 'وہی پہلا اور پچھلا اور ظاہر اور چھپا ہے'.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What is the meaning of the word 'الْمُهَيْمِنُ' as translated in Lesson 1?</p>
+          <ul>
+            <li data-opt="A">The Guardian / Overseer</li>
+            <li data-opt="B">The Continual Provider</li>
+            <li data-opt="C">The Bestower of Peace</li>
+            <li data-opt="D">The Compeller</li>
+          </ul>
+          <p class="exp">In the attributes listed on Page 2, 'الْمُهَيْمِنُ' is translated as 'نگہبان' (Guardian/Overseer).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In the sentence 'هُوَ الرَّزَّاقُ ذُو الْقُوَّةِ الْمَتِينُ', what does 'ذُو الْقُوَّةِ الْمَتِينُ' signify?</p>
+          <ul>
+            <li data-opt="A">The Knowing Judge, the Opener</li>
+            <li data-opt="B">The Free of need, the Praiseworthy</li>
+            <li data-opt="C">The Subtle, the All-Aware</li>
+            <li data-opt="D">Possessor of strength, the Firm/Strong</li>
+          </ul>
+          <p class="exp">Item 18 on Page 2 translates 'الرَّزَّاقُ ذُو الْقُوَّةِ الْمَتِينُ' as 'بہت رزق دینے والا، قوت والا، مضبوط'.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What does the phrase 'كَلَمْحِ الْبَصَرِ أَوْ هُوَ أَقْرَبُ' mean in Lesson 1?</p>
+          <ul>
+            <li data-opt="A">Like a drop in the ocean or smaller</li>
+            <li data-opt="B">Like the speed of wind or faster</li>
+            <li data-opt="C">Like the rising of the sun or brighter</li>
+            <li data-opt="D">Like a glance of the eye or even closer</li>
+          </ul>
+          <p class="exp">Sentence 32 on Page 1 translates 'كَلَمْحِ الْبَصَرِ أَوْ هُوَ أَقْرَبُ' as 'آنکھ جھپکنے کی طرح ہے یا اس سے بھی زیادہ قریب ہے'.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the meaning of 'هُوَ فِي عِيشَةٍ رَاضِيَةٍ فِي جَنَّةٍ عَالِيَةٍ'?</p>
+          <ul>
+            <li data-opt="A">It is a Glorious Quran in a Preserved Slate</li>
+            <li data-opt="B">He is in a pleasant life in an elevated garden</li>
+            <li data-opt="C">He is in severe distress in a deep pit</li>
+            <li data-opt="D">He is in clear misguidance in a blazing fire</li>
+          </ul>
+          <p class="exp">Sentence 30 on Page 1 translates 'عِيشَةٍ رَاضِيَةٍ' as 'پسندیدہ زندگی' (pleasant life) and 'جَنَّةٍ عَالِيَةٍ' as 'بلند جنت' (elevated garden).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">How is 'هُوَ الْأَبْتَرُ' translated in Lesson 1?</p>
+          <ul>
+            <li data-opt="A">He alone is the truthful one</li>
+            <li data-opt="B">He alone is the clear enemy</li>
+            <li data-opt="C">He alone is cut off (without posterity/good)</li>
+            <li data-opt="D">He alone is the guided one</li>
+          </ul>
+          <p class="exp">On Page 2, 'هُوَ الْأَبْتَرُ' is translated as 'وہی بے نسل ہے' (he alone is cut off / without posterity).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">In Lesson 1, what does 'وَهُوَ مَذْمُومٌ' mean?</p>
+          <ul>
+            <li data-opt="A">And he is blameworthy / reproached</li>
+            <li data-opt="B">And he is standing</li>
+            <li data-opt="C">And he is sick</li>
+            <li data-opt="D">And it is forbidden</li>
+          </ul>
+          <p class="exp">On Page 1, 'مَذْمُومٌ' is translated as 'ملامت کیا ہوا' (blameworthy/reproached).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What is the meaning of 'إِنَّ هَذَا لَهُوَ الْقَصَصُ الْحَقُّ'?</p>
+          <ul>
+            <li data-opt="A">Indeed, this is the true narration/account</li>
+            <li data-opt="B">Indeed, this is the great success</li>
+            <li data-opt="C">Indeed, this is the clear trial</li>
+            <li data-opt="D">Indeed, this is the manifest bounty</li>
+          </ul>
+          <p class="exp">Page 2 translates 'إِنَّ هَذَا لَهُوَ الْقَصَصُ الْحَقُّ' as 'بیشک یہی سچا بیان ہے' (Indeed, this is the true account).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What does 'كَالْفَرَاشِ' mean in the simile examples of Lesson 1?</p>
+          <ul>
+            <li data-opt="A">Like red hide</li>
+            <li data-opt="B">Like baked clay</li>
+            <li data-opt="C">Like scattered moths</li>
+            <li data-opt="D">Like lofty mountains</li>
+          </ul>
+          <p class="exp">Page 2 translates 'كَالْفَرَاشِ' as 'پروانوں کی طرح' (like moths).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">According to the concluding note of Lesson 1 (Page 2), what is the primary objective of studying 'Fahm-ul-Quran' (understanding the Holy Quran)?</p>
+          <ul>
+            <li data-opt="A">To memorize the total number of verses in every Surah</li>
+            <li data-opt="B">To understand the meaning of Quranic verses directly in Arabic upon hearing them</li>
+            <li data-opt="C">To learn advanced Arabic poetry meters</li>
+            <li data-opt="D">To replace all classical books of Tafsir</li>
+          </ul>
+          <p class="exp">The note at the bottom of Page 2 states that the true goal is to understand any Quranic verse directly in Arabic as soon as it is heard, which also enhances reading Tafsir.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What is the meaning of 'وَهُوَ سَقِيمٌ' in Lesson 1?</p>
+          <ul>
+            <li data-opt="A">And he is a doer of good</li>
+            <li data-opt="B">And he is standing</li>
+            <li data-opt="C">And he is sick/ill</li>
+            <li data-opt="D">And he is a wrongdoer</li>
+          </ul>
+          <p class="exp">On Page 1, 'وَهُوَ سَقِيمٌ' is translated as 'اور وہ بیمار ہے' (and he is sick).</p>
+        </article>
+      </div>
+
+      <div class="mcq-topic" data-topic="Lesson 3">
+                <article class="mcq" data-answer="D">
+          <p class="q">In Lesson 3, why does 'بَيْتُهُ' (his house) change to 'فِي بَيْتِهِ' (in his house) when preceded by 'فِي'?</p>
+          <ul>
+            <li data-opt="A">Because it indicates past ownership</li>
+            <li data-opt="B">Because the noun changes from singular to plural</li>
+            <li data-opt="C">Because the pronoun changes from masculine to feminine</li>
+            <li data-opt="D">Because prepositions like 'فِي', 'مِنْ', and 'إِلَى' cause a purely phonetic shift from 'ـهُ' to 'ـهِ' without changing the meaning</li>
+          </ul>
+          <p class="exp">Lesson 3 (Page 3) explicitly explains that after prepositions such as 'مِنْ، فِي، إِلَى، عَنْ', the sound of 'ـهُ' shifts to 'ـهِ' strictly for phonetic ease, with zero change in meaning.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Which particle in Lesson 3 keeps the attached pronoun in the 'ـهُ' form rather than shifting it to 'ـهِ'?</p>
+          <ul>
+            <li data-opt="A">عَلَى (upon)</li>
+            <li data-opt="B">إِنَّ (indeed)</li>
+            <li data-opt="C">إِلَى (to)</li>
+            <li data-opt="D">مِنْ (from)</li>
+          </ul>
+          <p class="exp">Page 3 shows 'إِنَّ رَبَّهُ', 'إِنَّ فَضْلَهُ', 'إِنَّ مَثَلَهُ', and 'إِنَّ مَفَاتِحَهُ' retaining 'ـهُ' because 'إِنَّ' places the noun in the accusative (mansub) state rather than genitive.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What is the correct translation of 'فِي عُنُقِهِ' in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">In his adornment</li>
+            <li data-opt="B">In his tilth/crop</li>
+            <li data-opt="C">On/Around his neck</li>
+            <li data-opt="D">In his heart</li>
+          </ul>
+          <p class="exp">In Lesson 3 (Page 3), 'عُنُقِهِ' means 'اس کی گردن' (his neck), so 'فِي عُنُقِهِ' means 'in/on his neck'.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What does the phrase 'فِي حَرْثِهِ' mean as given in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">In his tilth / crop</li>
+            <li data-opt="B">In his family</li>
+            <li data-opt="C">In his command</li>
+            <li data-opt="D">In his house</li>
+          </ul>
+          <p class="exp">Page 3 translates 'فِي حَرْثِهِ' as 'اس کے کھیت میں' (in his field/tilth).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In Lesson 3, what is the meaning of 'إِنَّ مَفَاتِحَهُ'?</p>
+          <ul>
+            <li data-opt="A">Indeed, his likeness</li>
+            <li data-opt="B">Indeed, his Lord</li>
+            <li data-opt="C">Indeed, his bounty</li>
+            <li data-opt="D">Indeed, its keys</li>
+          </ul>
+          <p class="exp">Page 3 translates 'إِنَّ مَفَاتِحَهُ' as 'بیشک اس کی کنجیاں' (Indeed, its keys).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What does 'مِنْ شِيعَتِهِ' mean in the Quranic phrases of Lesson 3?</p>
+          <ul>
+            <li data-opt="A">From his faction / party / group</li>
+            <li data-opt="B">From his descendants</li>
+            <li data-opt="C">From his fruits</li>
+            <li data-opt="D">From his enemies</li>
+          </ul>
+          <p class="exp">Pages 3 and 4 translate 'مِنْ شِيعَتِهِ' as 'اس کے گروہ میں سے' (from his group/faction).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What is the translation of 'عَلَى رَجْعِهِ' in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">Over his sight</li>
+            <li data-opt="B">On his death</li>
+            <li data-opt="C">On his back</li>
+            <li data-opt="D">To return/bring him back</li>
+          </ul>
+          <p class="exp">Page 3 translates 'عَلَى رَجْعِهِ' as 'اس کے لوٹانے پر' (upon returning him).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">In Lesson 3, what does the Quranic verse 'إِنَّ الْإِنْسَانَ لِرَبِّهِ لَكَنُودٌ' mean?</p>
+          <ul>
+            <li data-opt="A">Indeed, mankind is ungrateful to his Lord</li>
+            <li data-opt="B">Indeed, mankind is created weak</li>
+            <li data-opt="C">Indeed, mankind is a witness against himself</li>
+            <li data-opt="D">Indeed, mankind is in great loss</li>
+          </ul>
+          <p class="exp">Sentence 19 on Page 4 translates 'إِنَّ الْإِنْسَانَ لِرَبِّهِ لَكَنُودٌ' as 'بیشک انسان اپنے رب کا یقیناً بڑا ناشکرا ہے' (Indeed, man is surely very ungrateful to his Lord).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What is the meaning of 'وَالنُّجُومُ مُسَخَّرَاتٌ بِأَمْرِهِ' in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">And the stars are shining by His light</li>
+            <li data-opt="B">And the stars are signs for travelers</li>
+            <li data-opt="C">And the stars are subjected/subservient by His command</li>
+            <li data-opt="D">And the stars are created in the sky</li>
+          </ul>
+          <p class="exp">Sentence 14 on Page 4 translates 'مُسَخَّرَاتٌ بِأَمْرِهِ' as 'مسخر ہیں اس کے حکم سے' (subjected by His command).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In Lesson 3, what does 'لَا مُعَقِّبَ لِحُكْمِهِ' mean?</p>
+          <ul>
+            <li data-opt="A">There is no changer of His words</li>
+            <li data-opt="B">There is no partner in His dominion</li>
+            <li data-opt="C">There is no one to reverse/repel His judgment</li>
+            <li data-opt="D">There is no end to His mercy</li>
+          </ul>
+          <p class="exp">Sentence 31 on Page 4 translates 'لَا مُعَقِّبَ لِحُكْمِهِ' as 'نہیں کوئی روکنے والا اس کے فیصلے کو' (no one to reverse/hold back His judgment).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the meaning of 'بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ' in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">In His hand is the record of all deeds</li>
+            <li data-opt="B">In His hand is the sovereignty/dominion of everything</li>
+            <li data-opt="C">In His hand is the provision of all creatures</li>
+            <li data-opt="D">In His hand is the creation of the earth</li>
+          </ul>
+          <p class="exp">Sentence 18 on Page 4 translates 'بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ' as 'اس کے ہاتھ میں ہر چیز کی بادشاہت ہے'.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">How is 'وَكَانَ الْكَافِرُ عَلَى رَبِّهِ ظَهِيرًا' translated in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">And the disbeliever is an assistant/supporter (of falsehood) against his Lord</li>
+            <li data-opt="B">And the disbeliever is far from his Lord's mercy</li>
+            <li data-opt="C">And the disbeliever is fearful of his Lord's punishment</li>
+            <li data-opt="D">And the disbeliever is ungrateful to his Lord</li>
+          </ul>
+          <p class="exp">Sentence 22 on Page 4 translates 'عَلَى رَبِّهِ ظَهِيرًا' as 'اپنے رب کے خلاف مددگار' (an assistant against his Lord).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the meaning of 'بَرَاءَةٌ مِنَ اللَّهِ وَرَسُولِهِ' in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">A covenant from Allah and His Messenger</li>
+            <li data-opt="B">A declaration of disassociation/immunity from Allah and His Messenger</li>
+            <li data-opt="C">A glad tiding from Allah and His Messenger</li>
+            <li data-opt="D">A command from Allah and His Messenger</li>
+          </ul>
+          <p class="exp">Sentence 23 on Page 4 translates 'بَرَاءَةٌ' as 'لا تعلقی / بری الذمہ ہونا' (disassociation).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In Lesson 3, what does 'وَأَذَانٌ مِنَ اللَّهِ وَرَسُولِهِ' mean?</p>
+          <ul>
+            <li data-opt="A">And a call to prayer from Allah and His Messenger</li>
+            <li data-opt="B">And forgiveness from Allah and His Messenger</li>
+            <li data-opt="C">And a public announcement/proclamation from Allah and His Messenger</li>
+            <li data-opt="D">And permission from Allah and His Messenger</li>
+          </ul>
+          <p class="exp">Sentences 24 and 33 on Page 4 translate 'أَذَانٌ' as 'اعلان' (proclamation/announcement).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What does 'بَلِ الْإِنْسَانُ عَلَى نَفْسِهِ بَصِيرَةٌ' mean in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">Rather, man is a clear witness/observer over himself</li>
+            <li data-opt="B">Rather, man is forgetful of himself</li>
+            <li data-opt="C">Rather, man is unjust to himself</li>
+            <li data-opt="D">Rather, man is accountable for his family</li>
+          </ul>
+          <p class="exp">Sentence 30 on Page 4 translates 'بَلِ الْإِنْسَانُ عَلَى نَفْسِهِ بَصِيرَةٌ' as 'بلکہ انسان اپنے اوپر خود گواہ/بصیرت رکھنے والا ہے'.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In Lesson 3, what is the meaning of 'ضَرُّهُ أَقْرَبُ مِنْ نَفْعِهِ'?</p>
+          <ul>
+            <li data-opt="A">Its benefit is greater than its harm</li>
+            <li data-opt="B">Its harm and benefit are equal</li>
+            <li data-opt="C">Its harm is closer/nearer than its benefit</li>
+            <li data-opt="D">It brings neither harm nor benefit</li>
+          </ul>
+          <p class="exp">Sentence 12 on Page 4 translates 'ضَرُّهُ أَقْرَبُ مِنْ نَفْعِهِ' as 'اس کا نقصان زیادہ قریب ہے اس کے نفع سے'.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What is the translation of 'وَمِنْ وَرَائِهِ عَذَابٌ غَلِيظٌ' in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">And behind/ahead of him is a harsh/severe punishment</li>
+            <li data-opt="B">And above him is a dark cloud</li>
+            <li data-opt="C">And before him is a painful fire</li>
+            <li data-opt="D">And around him are heavy chains</li>
+          </ul>
+          <p class="exp">Sentence 21 on Page 4 translates 'عَذَابٌ غَلِيظٌ' as 'سخت عذاب' (harsh/severe punishment).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What does 'مَوْعِظَةٌ مِنْ رَبِّهِ' mean in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">A sign from his Lord</li>
+            <li data-opt="B">A punishment from his Lord</li>
+            <li data-opt="C">A bounty from his Lord</li>
+            <li data-opt="D">An admonition/counsel from his Lord</li>
+          </ul>
+          <p class="exp">Page 3 translates 'مَوْعِظَةٌ مِنْ رَبِّهِ' as 'اس کے رب کی طرف سے نصیحت' (admonition/advice from his Lord).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">In Lesson 3, how is 'فَلِأُمِّهِ الثُّلُثُ' translated?</p>
+          <ul>
+            <li data-opt="A">Then for his wife is one fourth</li>
+            <li data-opt="B">Then for his mother is one third</li>
+            <li data-opt="C">Then for his sister is one half</li>
+            <li data-opt="D">Then for his father is one third</li>
+          </ul>
+          <p class="exp">Sentence 11 on Page 4 translates 'فَلِأُمِّهِ الثُّلُثُ' as 'تو اس کی والدہ کے لیے تیسرا حصہ ہے' (then for his mother is one third).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the meaning of 'لَا مُبَدِّلَ لِكَلِمَاتِهِ' in Lesson 3?</p>
+          <ul>
+            <li data-opt="A">There is no end to His words</li>
+            <li data-opt="B">There is no changer/alterer of His words/decrees</li>
+            <li data-opt="C">There is no one who understands His words</li>
+            <li data-opt="D">There is no doubt in His words</li>
+          </ul>
+          <p class="exp">Sentences 15 and 27 on Page 4 translate 'لَا مُبَدِّلَ لِكَلِمَاتِهِ' as 'اس کے فیصلوں/باتوں کو کوئی بدلنے والا نہیں'.</p>
+        </article>
+      </div>
+
+      <div class="mcq-topic" data-topic="Lesson 5">
+                <article class="mcq" data-answer="A">
+          <p class="q">In Lesson 5, how is the pronoun 'أَنْتَ' used in Arabic?</p>
+          <ul>
+            <li data-opt="A">To directly address a second-person masculine singular listener ('You')</li>
+            <li data-opt="B">To speak about oneself in the first person</li>
+            <li data-opt="C">To refer to an absent female</li>
+            <li data-opt="D">To refer to a group of people</li>
+          </ul>
+          <p class="exp">Lesson 5 (Page 5) states that 'أَنْتَ' means 'تم / آپ' (You) and is used when directly addressing someone.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What does 'أَنْتَ حِلٌّ' mean in the vocabulary of Lesson 5?</p>
+          <ul>
+            <li data-opt="A">You are residing / free of restriction (in this city)</li>
+            <li data-opt="B">You are a warner</li>
+            <li data-opt="C">You are a reminder</li>
+            <li data-opt="D">You are an inventor of falsehood</li>
+          </ul>
+          <p class="exp">Page 5 translates 'أَنْتَ حِلٌّ' as 'آپ پڑاؤ کرنے والے / حلال ہیں' (residing / free of restriction) in the context of 'وَأَنْتَ حِلٌّ بِهَذَا الْبَلَدِ'.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In Lesson 5, what is the meaning of 'أَنْتَ مُفْتَرٍ'?</p>
+          <ul>
+            <li data-opt="A">You are a sincere advisor</li>
+            <li data-opt="B">You are a guardian</li>
+            <li data-opt="C">You are a fabricator / inventor of falsehood</li>
+            <li data-opt="D">You are a guide</li>
+          </ul>
+          <p class="exp">Page 5 translates 'أَنْتَ مُفْتَرٍ' as 'تم / آپ جھوٹ گھڑنے والے ہیں' (you are a fabricator of lies).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What is the translation of 'إِنَّمَا أَنْتَ مُذَكِّرٌ' in Lesson 5?</p>
+          <ul>
+            <li data-opt="A">Indeed, you are only a reminder / admonisher</li>
+            <li data-opt="B">Indeed, you are only a guide</li>
+            <li data-opt="C">Indeed, you are only a messenger</li>
+            <li data-opt="D">Indeed, you are only a warner</li>
+          </ul>
+          <p class="exp">Page 5 translates 'إِنَّمَا أَنْتَ مُذَكِّرٌ' as 'درحقیقت آپ نصیحت / یاد دہانی کرانے والے ہیں' (You are only a reminder).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">How is 'إِنَّمَا أَنْتَ مُنْذِرٌ وَلِكُلِّ قَوْمٍ هَادٍ' translated in Lesson 5?</p>
+          <ul>
+            <li data-opt="A">You are only a messenger, and upon you is only clear conveyance</li>
+            <li data-opt="B">You are only a warner, and Allah is Guardian over everything</li>
+            <li data-opt="C">You are only a reminder, and to Allah is the return</li>
+            <li data-opt="D">You are only a warner, and for every people is a guide</li>
+          </ul>
+          <p class="exp">Page 5 translates 'وَلِكُلِّ قَوْمٍ هَادٍ' as 'اور ہر قوم کے لیے ایک رہنما ہے' (and for every people is a guide).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What happens grammatically when the noun following 'أَنْتَ' begins with 'الْـ' (Alif-Laam), as in 'أَنْتَ الْوَهَّابُ'?</p>
+          <ul>
+            <li data-opt="A">It negates the statement</li>
+            <li data-opt="B">It makes the sentence feminine</li>
+            <li data-opt="C">It changes the sentence into a question</li>
+            <li data-opt="D">It creates emphasis ('You alone are' / 'آپ ہی')</li>
+          </ul>
+          <p class="exp">Page 5 explains that when a noun starting with 'الْـ' follows 'أَنْتَ', it adds emphasis ('آپ ہی'), e.g., 'أَنْتَ الْوَهَّابُ' (You alone are the Bestower).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What does the Divine Attribute 'الْوَهَّابُ' mean in 'أَنْتَ الْوَهَّابُ' (Lesson 5)?</p>
+          <ul>
+            <li data-opt="A">The Accepting of Repentance</li>
+            <li data-opt="B">The Exalted in Might</li>
+            <li data-opt="C">The Bestower / Giver in abundance</li>
+            <li data-opt="D">The All-Knowing</li>
+          </ul>
+          <p class="exp">Page 5 translates 'أَنْتَ الْوَهَّابُ' as 'آپ ہی بکثرت عطا کرنے والے ہیں' (You alone are the Bestower in abundance).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">Which two Arabic words in Lesson 5 share the meaning 'warner' (ڈرانے والا)?</p>
+          <ul>
+            <li data-opt="A">وَكِيلٌ and رَبٌّ</li>
+            <li data-opt="B">حِلٌّ and مُفْتَرٍ</li>
+            <li data-opt="C">نَذِيرٌ and مُنْذِرٌ</li>
+            <li data-opt="D">مُذَكِّرٌ and هَادٍ</li>
+          </ul>
+          <p class="exp">Page 5 lists both 'أَنْتَ نَذِيرٌ' and 'أَنْتَ مُنْذِرٌ' with the meaning 'آپ ڈرانے والے ہیں' (You are a warner).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">How is 'أَنْتَ التَّوَّابُ الرَّحِيمُ' translated in Lesson 5?</p>
+          <ul>
+            <li data-opt="A">You alone are the Accepting of Repentance, the Most Merciful</li>
+            <li data-opt="B">You alone are the All-Hearing, the All-Knowing</li>
+            <li data-opt="C">You alone are the Knowing, the Wise</li>
+            <li data-opt="D">You alone are the Exalted in Might, the Wise</li>
+          </ul>
+          <p class="exp">Page 5 translates 'أَنْتَ التَّوَّابُ الرَّحِيمُ' as 'آپ ہی بہت زیادہ توبہ قبول کرنے والے، بہت مہربان ہیں'.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">In Lesson 5, what does 'وَاللَّهُ عَلَى كُلِّ شَيْءٍ وَكِيلٌ' mean?</p>
+          <ul>
+            <li data-opt="A">And Allah is Guardian / Disposer of affairs over everything</li>
+            <li data-opt="B">And Allah is Knowing of every secret</li>
+            <li data-opt="C">And Allah is Creator of every soul</li>
+            <li data-opt="D">And Allah is Forgiving of every sin</li>
+          </ul>
+          <p class="exp">Page 5 translates 'وَاللَّهُ عَلَى كُلِّ شَيْءٍ وَكِيلٌ' as 'اور اللہ ہر چیز پر نگہبان / کارساز ہے'.</p>
+        </article>
+      </div>
+
+      <div class="mcq-topic" data-topic="Lesson 6">
+                <article class="mcq" data-answer="B">
+          <p class="q">In Lesson 6, what meaning does the attached suffix 'ـكَ' add to the end of an Arabic noun?</p>
+          <ul>
+            <li data-opt="A">His (اس کا / اس کی)</li>
+            <li data-opt="B">Your — masculine singular (تیرا / تیری / تمہارا)</li>
+            <li data-opt="C">My (میرا / میری)</li>
+            <li data-opt="D">Her (اس مونث کا / اس کی)</li>
+          </ul>
+          <p class="exp">Lesson 6 (Page 6) demonstrates that attaching 'ـكَ' to a noun gives the possessive meaning 'تیرا / تیری' (your), such as 'بَيْتُكَ' (your house).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the meaning of 'شَانِئَكَ' in the vocabulary list of Lesson 6?</p>
+          <ul>
+            <li data-opt="A">Your son</li>
+            <li data-opt="B">Your enemy / hater</li>
+            <li data-opt="C">Your companion</li>
+            <li data-opt="D">Your people</li>
+          </ul>
+          <p class="exp">Page 6 translates 'شَانِئَكَ' as 'تیرا دشمن' (your enemy/hater).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">In Lesson 6, what does 'جَيْبُكَ' mean?</p>
+          <ul>
+            <li data-opt="A">Your bosom / pocket / collar opening</li>
+            <li data-opt="B">Your back</li>
+            <li data-opt="C">Your chest</li>
+            <li data-opt="D">Your right hand</li>
+          </ul>
+          <p class="exp">Page 6 translates 'جَيْبُكَ' as 'تمہارا گریبان' (your bosom/collar opening).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What is the meaning of the Quranic phrase 'حَسْبُكَ اللَّهُ' in Lesson 6?</p>
+          <ul>
+            <li data-opt="A">Sufficient for you is Allah</li>
+            <li data-opt="B">Your Lord is Most Knowing</li>
+            <li data-opt="C">Your Lord is Forgiving</li>
+            <li data-opt="D">Your Lord is Seeing</li>
+          </ul>
+          <p class="exp">Sentence 2 on Page 6 translates 'حَسْبُكَ اللَّهُ' as 'تجھے کافی ہے / آپ کے لیے اللہ کافی ہے' (Sufficient for you is Allah).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">How is 'فَبَصَرُكَ الْيَوْمَ حَدِيدٌ' translated in Lesson 6?</p>
+          <ul>
+            <li data-opt="A">So your hand today is strong</li>
+            <li data-opt="B">So your promise today is fulfilled</li>
+            <li data-opt="C">So your heart today is at peace</li>
+            <li data-opt="D">So your sight today is sharp/piercing</li>
+          </ul>
+          <p class="exp">Sentence 5 on Page 6 translates 'فَبَصَرُكَ الْيَوْمَ حَدِيدٌ' as 'تو آج تیری نگاہ تیز ہے' (So your sight this Day is sharp).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In Lesson 6, what does 'وَرَبُّكَ عَلَى كُلِّ شَيْءٍ حَفِيظٌ' mean?</p>
+          <ul>
+            <li data-opt="A">And your Lord is over all things Knowing</li>
+            <li data-opt="B">And your Lord is over all things Seeing</li>
+            <li data-opt="C">And your Lord is over all things Powerful</li>
+            <li data-opt="D">And your Lord is over all things Guardian/Preserver</li>
+          </ul>
+          <p class="exp">Sentence 1 on Page 6 translates 'حَفِيظٌ' as 'نگہبان' (Guardian/Preserver).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What is the meaning of 'مَقَامُكَ' in Lesson 6?</p>
+          <ul>
+            <li data-opt="A">Your garden</li>
+            <li data-opt="B">Your remembrance</li>
+            <li data-opt="C">Your station / standing place</li>
+            <li data-opt="D">Your sin</li>
+          </ul>
+          <p class="exp">Page 6 translates 'مَقَامُكَ' as 'تمہارا مقام' (your station/position).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What does 'ظَهْرَكَ' mean in Lesson 6?</p>
+          <ul>
+            <li data-opt="A">Your hand</li>
+            <li data-opt="B">Your chest</li>
+            <li data-opt="C">Your eye</li>
+            <li data-opt="D">Your back</li>
+          </ul>
+          <p class="exp">Page 6 translates 'ظَهْرَكَ' as 'تمہاری کمر / پیٹھ' (your back).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">How is 'ذُو الرَّحْمَةِ' translated in 'وَرَبُّكَ الْغَفُورُ ذُو الرَّحْمَةِ' (Lesson 6)?</p>
+          <ul>
+            <li data-opt="A">Possessor of Majesty</li>
+            <li data-opt="B">Full of Mercy / Possessor of Mercy</li>
+            <li data-opt="C">Possessor of Bounty</li>
+            <li data-opt="D">Possessor of Strength</li>
+          </ul>
+          <p class="exp">Sentences 6 and 7 on Page 6 translate 'ذُو الرَّحْمَةِ' as 'رحمت والا' (full of mercy / possessor of mercy).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What is the meaning of 'ضَلَالُكَ' in Lesson 6?</p>
+          <ul>
+            <li data-opt="A">Your guidance</li>
+            <li data-opt="B">Your prayer</li>
+            <li data-opt="C">Your promise</li>
+            <li data-opt="D">Your error / misguidance</li>
+          </ul>
+          <p class="exp">Page 6 translates 'ضَلَالُكَ' as 'تیری گمراہی' (your error/misguidance).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In Lesson 6, what does 'وَرَبُّكَ أَعْلَمُ بِمَنْ فِي السَّمَاوَاتِ وَالْأَرْضِ' mean?</p>
+          <ul>
+            <li data-opt="A">And your Lord is Provider for whoever is in the heavens and the earth</li>
+            <li data-opt="B">And your Lord is Sovereign over whoever is in the heavens and the earth</li>
+            <li data-opt="C">And your Lord is most knowing of whoever is in the heavens and the earth</li>
+            <li data-opt="D">And your Lord is Creator of whoever is in the heavens and the earth</li>
+          </ul>
+          <p class="exp">Sentence 8 on Page 6 translates 'أَعْلَمُ بِمَنْ فِي السَّمَاوَاتِ وَالْأَرْضِ' as 'زیادہ جاننے والا ہے جو آسمانوں اور زمین میں ہے'.</p>
+        </article>
+      </div>
+
+      <div class="mcq-topic" data-topic="Lesson 10">
+                <article class="mcq" data-answer="C">
+          <p class="q">In Lesson 10, what grammatical function does the attached suffix 'ـهَا' serve?</p>
+          <ul>
+            <li data-opt="A">It denotes possession for a third-person masculine noun ('his')</li>
+            <li data-opt="B">It denotes possession for the speaker ('my')</li>
+            <li data-opt="C">It denotes possession for a third-person feminine noun ('her / its')</li>
+            <li data-opt="D">It denotes possession for a second-person female ('your')</li>
+          </ul>
+          <p class="exp">Lesson 10 (Page 7) teaches that attaching 'ـهَا' to the end of a noun gives the feminine possessive meaning 'اس (مؤنث) کا / اس کی' (her/its).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the meaning of 'وَقُودُهَا' in 'وَقُودُهَا النَّاسُ وَالْحِجَارَةُ' (Lesson 10)?</p>
+          <ul>
+            <li data-opt="A">Its punishment</li>
+            <li data-opt="B">Its fuel</li>
+            <li data-opt="C">Its width</li>
+            <li data-opt="D">Its gates</li>
+          </ul>
+          <p class="exp">Page 7 translates 'وَقُودُهَا' as 'اس کا ایندھن' (its fuel), referring to the Fire whose fuel is people and stones.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">In Lesson 10, what does 'جِيدِهَا' mean?</p>
+          <ul>
+            <li data-opt="A">Her neck</li>
+            <li data-opt="B">Her eye</li>
+            <li data-opt="C">Her face</li>
+            <li data-opt="D">Her back</li>
+          </ul>
+          <p class="exp">Page 7 translates 'جِيدِهَا' as 'اس کی گردن' (her neck).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the meaning of 'إِلَى رَبِّكَ مُنْتَهَاهَا' in Lesson 10?</p>
+          <ul>
+            <li data-opt="A">With your Lord is its knowledge</li>
+            <li data-opt="B">To your Lord is its finality / ultimate end</li>
+            <li data-opt="C">Upon your Lord is its provision</li>
+            <li data-opt="D">To your Lord is its beginning</li>
+          </ul>
+          <p class="exp">Sentence 9 on Page 7 translates 'مُنْتَهَاهَا' as 'اس کا خاتمہ / انتہا' (its finality/end).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">How is 'عَرْضُهَا كَعَرْضِ السَّمَاءِ وَالْأَرْضِ' translated in Lesson 10?</p>
+          <ul>
+            <li data-opt="A">Its depth is like the depth of the oceans</li>
+            <li data-opt="B">Its height is like the height of the mountains</li>
+            <li data-opt="C">Its width is like the width of the heaven and the earth</li>
+            <li data-opt="D">Its light is like the light of the sun and the moon</li>
+          </ul>
+          <p class="exp">Sentence 7 on Page 7 translates 'عَرْضُهَا' as 'اس کی چوڑائی' (its width).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In the Quranic simile 'كَلِمَةً طَيِّبَةً كَشَجَرَةٍ طَيِّبَةٍ أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي السَّمَاءِ' (Lesson 10), what do 'أَصْلُهَا' and 'فَرْعُهَا' mean?</p>
+          <ul>
+            <li data-opt="A">Its trunk and its flower</li>
+            <li data-opt="B">Its leaf and its fruit</li>
+            <li data-opt="C">Its root and its branch</li>
+            <li data-opt="D">Its seed and its shade</li>
+          </ul>
+          <p class="exp">Sentence 13 on Page 7 translates 'أَصْلُهَا ثَابِتٌ' as 'جس کی جڑ مضبوط ہے' (its root is firm) and 'فَرْعُهَا فِي السَّمَاءِ' as 'اس کی شاخ آسمان میں ہے' (its branch is in the sky).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What does 'عِنْدَهَا جَنَّةُ الْمَأْوَى' mean in Lesson 10?</p>
+          <ul>
+            <li data-opt="A">Behind it is a barrier</li>
+            <li data-opt="B">Near it is the Garden of Refuge/Abode</li>
+            <li data-opt="C">Beneath it rivers flow</li>
+            <li data-opt="D">Above it is the Throne</li>
+          </ul>
+          <p class="exp">Sentence 10 on Page 7 translates 'عِنْدَهَا جَنَّةُ الْمَأْوَى' as 'اس کے پاس جنت ہی ٹھکانہ ہے' (Near it is the Garden of Refuge).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In Lesson 10, what does 'فَاقِعٌ لَوْنُهَا' mean?</p>
+          <ul>
+            <li data-opt="A">Pale is its color</li>
+            <li data-opt="B">Dark is its color</li>
+            <li data-opt="C">Varied is its color</li>
+            <li data-opt="D">Bright / intense is its color</li>
+          </ul>
+          <p class="exp">Sentence 5 on Page 7 (and Sentence 50 on Page 9) translates 'فَاقِعٌ لَوْنُهَا' as 'اس کا رنگ شوخ ہے' (bright is its color).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What is the translation of 'أَبْصَارُهَا خَاشِعَةٌ' in Lesson 10?</p>
+          <ul>
+            <li data-opt="A">Their eyes are humbled / cast down</li>
+            <li data-opt="B">Their eyes are weeping</li>
+            <li data-opt="C">Their eyes are blind</li>
+            <li data-opt="D">Their eyes are sharp</li>
+          </ul>
+          <p class="exp">Sentence 3 on Page 7 translates 'أَبْصَارُهَا خَاشِعَةٌ' as 'اس کی آنکھیں جھکی ہوئی ہیں' (its/their eyes are humbled).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What does 'وَجَزَاءُ سَيِّئَةٍ سَيِّئَةٌ مِثْلُهَا' mean in Lesson 10?</p>
+          <ul>
+            <li data-opt="A">And the punishment of an evil deed is eternal</li>
+            <li data-opt="B">And an evil deed is wiped out by a good deed</li>
+            <li data-opt="C">And the recompense of an evil deed is an evil one like it</li>
+            <li data-opt="D">And the reward of a good deed is ten times like it</li>
+          </ul>
+          <p class="exp">Sentence 8 on Page 7 translates 'وَجَزَاءُ سَيِّئَةٍ سَيِّئَةٌ مِثْلُهَا' as 'برائی کا بدلہ اس جیسی برائی ہے'.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In Lesson 10, what is the meaning of 'أَجَلُهَا'?</p>
+          <ul>
+            <li data-opt="A">Its adornment</li>
+            <li data-opt="B">Its inhabitants</li>
+            <li data-opt="C">Its gates</li>
+            <li data-opt="D">Its appointed term / duration</li>
+          </ul>
+          <p class="exp">Page 7 translates 'أَجَلُهَا' as 'اس کی مدت' (its appointed term/duration).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">How is 'بَعْضُهَا فَوْقَ بَعْضٍ' translated in Lesson 10?</p>
+          <ul>
+            <li data-opt="A">All of it is equal</li>
+            <li data-opt="B">Some of it is beneath others</li>
+            <li data-opt="C">One part of it is from another</li>
+            <li data-opt="D">Some of it / them is above others (layers upon layers)</li>
+          </ul>
+          <p class="exp">Sentence 12 on Page 7 translates 'بَعْضُهَا فَوْقَ بَعْضٍ' as 'اس کی بعض تہ کے اوپر ہے' (some of it is above others).</p>
+        </article>
+      </div>
+
+      <div class="mcq-topic" data-topic="Lesson 12">
+                <article class="mcq" data-answer="B">
+          <p class="q">In Lesson 12, what happens when the feminine pronoun 'ـهَا' is attached to the preposition 'لِـ' (for)?</p>
+          <ul>
+            <li data-opt="A">It becomes 'لِهَا' with a kasrah</li>
+            <li data-opt="B">It becomes 'لَهَا' with a fathah on the Laam ('اس کے لیے')</li>
+            <li data-opt="C">It becomes 'إِلَيْهَا'</li>
+            <li data-opt="D">It becomes 'لُهَا' with a dammah</li>
+          </ul>
+          <p class="exp">Page 8 shows that 'لِـ' + 'هَا' becomes 'لَهَا' (اس کے لیے — for her/it).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What spelling/vowel change occurs when 'ـهَا' is attached to 'عَلَى' and 'إِلَى' in Lesson 12?</p>
+          <ul>
+            <li data-opt="A">A noon is inserted, forming 'عَلَنْهَا' and 'إِلَنْهَا'</li>
+            <li data-opt="B">The final letter is dropped, forming 'عَلَهَا' and 'إِلَهَا'</li>
+            <li data-opt="C">The final alif maqsurah turns into a 'يْ', forming 'عَلَيْهَا' and 'إِلَيْهَا'</li>
+            <li data-opt="D">They remain 'عَلَىهَا' and 'إِلَىهَا'</li>
+          </ul>
+          <p class="exp">The chart on Page 8 demonstrates that 'عَلَى + هَا' becomes 'عَلَيْهَا' (اس پر) and 'إِلَى + هَا' becomes 'إِلَيْهَا' (اس کی طرف).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the meaning of 'هَذِهِ نَاقَةٌ لَهَا شِرْبٌ' in Lesson 12?</p>
+          <ul>
+            <li data-opt="A">This is a she-camel; for her is a pasture</li>
+            <li data-opt="B">This is a she-camel; for her is a (designated) turn to drink</li>
+            <li data-opt="C">This is a she-camel; for her is a shelter</li>
+            <li data-opt="D">This is a she-camel; for her is a burden</li>
+          </ul>
+          <p class="exp">Sentence 38 on Page 9 translates 'هَذِهِ نَاقَةٌ لَهَا شِرْبٌ' as 'یہ اونٹنی ہے اس کے لیے پینے کی باری ہے'.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">In Lesson 12, what does 'فِيهَا شَمْسًا وَلَا زَمْهَرِيرًا' mean?</p>
+          <ul>
+            <li data-opt="A">Therein is neither fear nor grief</li>
+            <li data-opt="B">Therein is neither sun (excessive heat) nor bitter cold</li>
+            <li data-opt="C">Therein is neither hunger nor thirst</li>
+            <li data-opt="D">Therein is neither night nor day</li>
+          </ul>
+          <p class="exp">Page 9 translates 'فِيهَا شَمْسًا وَلَا زَمْهَرِيرًا' as 'اس میں گرمی اور سخت سردی نہیں' (neither scorching sun nor bitter cold).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What is the meaning of 'مِنْهَا مَاءَهَا وَمَرْعَاهَا' in Lesson 12?</p>
+          <ul>
+            <li data-opt="A">From it its rivers and its springs</li>
+            <li data-opt="B">From it its fruits and its grains</li>
+            <li data-opt="C">From it its water and its pasture</li>
+            <li data-opt="D">From it its mountains and its valleys</li>
+          </ul>
+          <p class="exp">Page 9 translates 'مِنْهَا مَاءَهَا وَمَرْعَاهَا' as 'اس سے اس کا پانی اور اس کا چارہ' (from it its water and its pasture).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">How is 'فِيهَا سُرُرٌ مَرْفُوعَةٌ' translated in Lesson 12?</p>
+          <ul>
+            <li data-opt="A">Therein are rivers of water</li>
+            <li data-opt="B">Therein are flowing springs</li>
+            <li data-opt="C">Therein are abundant fruits</li>
+            <li data-opt="D">Therein are raised/elevated couches/thrones</li>
+          </ul>
+          <p class="exp">Sentence 34 on Page 9 translates 'فِيهَا سُرُرٌ مَرْفُوعَةٌ' as 'اس میں بلند چارپائیاں/تخت ہیں' (therein are raised couches).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In Lesson 12, what does 'فِيهَا كُتُبٌ قَيِّمَةٌ' mean?</p>
+          <ul>
+            <li data-opt="A">Within it are hidden secrets</li>
+            <li data-opt="B">Within it are clear parables</li>
+            <li data-opt="C">Within it are upright/correct writings (decrees)</li>
+            <li data-opt="D">Within it are ancient stories</li>
+          </ul>
+          <p class="exp">Sentence 20 on Page 8 translates 'فِيهَا كُتُبٌ قَيِّمَةٌ' as 'اس میں پختہ/درست احکام ہیں' (within it are upright decrees/writings).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What is the meaning of 'عَلَيْهَا حُسْبَانًا مِنَ السَّمَاءِ' in Lesson 12?</p>
+          <ul>
+            <li data-opt="A">Upon it blessings from the sky</li>
+            <li data-opt="B">Upon it rain from the sky</li>
+            <li data-opt="C">Upon it angels from the sky</li>
+            <li data-opt="D">Upon it a reckoning/calamity from the sky</li>
+          </ul>
+          <p class="exp">Page 9 translates 'عَلَيْهَا حُسْبَانًا مِنَ السَّمَاءِ' as 'اس پر عذاب آسمان سے' (upon it a calamity/reckoning from the sky).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">In Lesson 12, what does 'وَإِنَّهَا لَكَبِيرَةٌ' mean?</p>
+          <ul>
+            <li data-opt="A">And indeed, it is surely great / difficult (heavy)</li>
+            <li data-opt="B">And indeed, it is clearly visible</li>
+            <li data-opt="C">And indeed, it is very small</li>
+            <li data-opt="D">And indeed, it is very near</li>
+          </ul>
+          <p class="exp">Sentence 13 on Page 8 translates 'وَإِنَّهَا لَكَبِيرَةٌ' as 'اور بیشک وہ یقیناً بڑی / بھاری ہے'.</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What is the translation of 'فَإِنَّهَا مِنْ تَقْوَى الْقُلُوبِ' in Lesson 12?</p>
+          <ul>
+            <li data-opt="A">Then indeed, it is from the hardness of hearts</li>
+            <li data-opt="B">Then indeed, it is from the disease of hearts</li>
+            <li data-opt="C">Then indeed, it is from the peace of hearts</li>
+            <li data-opt="D">Then indeed, it is from the piety/righteousness of hearts</li>
+          </ul>
+          <p class="exp">Page 9 translates 'فَإِنَّهَا مِنْ تَقْوَى الْقُلُوبِ' as 'تو بیشک یہ دلوں کی پرہیزگاری سے ہے'.</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">In Lesson 12, what does 'لَيْسَ لَهَا مِنْ دُونِ اللَّهِ كَاشِفَةٌ' mean?</p>
+          <ul>
+            <li data-opt="A">There is no knower of it besides Allah</li>
+            <li data-opt="B">There is no creator of it besides Allah</li>
+            <li data-opt="C">There is no remover/uncoverer of it besides Allah</li>
+            <li data-opt="D">There is no helper for it besides Allah</li>
+          </ul>
+          <p class="exp">Sentence 47 on Page 9 translates 'لَيْسَ لَهَا مِنْ دُونِ اللَّهِ كَاشِفَةٌ' as 'اس کے لیے اللہ کے علاوہ کوئی تکلیف دور کرنے والی طاقت نہیں'.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the meaning of 'لَهَا سَبْعَةُ أَبْوَابٍ' in Lesson 12?</p>
+          <ul>
+            <li data-opt="A">It has seven layers</li>
+            <li data-opt="B">It has seven gates/doors</li>
+            <li data-opt="C">It has seven heavens</li>
+            <li data-opt="D">It has seven rivers</li>
+          </ul>
+          <p class="exp">Sentence 24 on Page 8 translates 'لَهَا سَبْعَةُ أَبْوَابٍ' as 'اس کے لیے سات دروازے ہیں' (It has seven gates).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In Lesson 12, what does 'فِيهَا نَعِيمٌ مُقِيمٌ' mean?</p>
+          <ul>
+            <li data-opt="A">Therein is abundant fruit</li>
+            <li data-opt="B">Therein is painful torment</li>
+            <li data-opt="C">Therein is temporary enjoyment</li>
+            <li data-opt="D">Therein is enduring/lasting bliss</li>
+          </ul>
+          <p class="exp">Sentence 23 on Page 8 translates 'فِيهَا نَعِيمٌ مُقِيمٌ' as 'اس میں دائمی نعمتیں ہیں' (therein is lasting bliss).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">How is 'إِنَّهَا تَذْكِرَةٌ' translated in Lesson 12?</p>
+          <ul>
+            <li data-opt="A">Indeed, it is a warning</li>
+            <li data-opt="B">Indeed, it is a trial</li>
+            <li data-opt="C">Indeed, it is a miracle</li>
+            <li data-opt="D">Indeed, it is a reminder / admonition</li>
+          </ul>
+          <p class="exp">Page 9 translates 'إِنَّهَا تَذْكِرَةٌ' as 'بیشک یہ یاد دہانی ہے' (Indeed, it is a reminder).</p>
+        </article>
+        <article class="mcq" data-answer="C">
+          <p class="q">What does 'لَا رَيْبَ فِيهَا' mean in 'إِنَّ السَّاعَةَ لَآتِيَةٌ لَا رَيْبَ فِيهَا' (Lesson 12)?</p>
+          <ul>
+            <li data-opt="A">There is no delay in it</li>
+            <li data-opt="B">There is no end to it</li>
+            <li data-opt="C">There is no doubt about it</li>
+            <li data-opt="D">There is no escape from it</li>
+          </ul>
+          <p class="exp">Sentence 43 on Page 9 translates 'لَا رَيْبَ فِيهَا' as 'اس میں کوئی شک نہیں' (there is no doubt in/about it).</p>
+        </article>
+      </div>
+
+      <div class="mcq-topic" data-topic="Lesson 13">
+                <article class="mcq" data-answer="A">
+          <p class="q">In Lesson 13, how is the first-person pronoun 'أَنَا' used with respect to gender?</p>
+          <ul>
+            <li data-opt="A">It is used by the speaker regardless of whether the speaker is masculine or feminine</li>
+            <li data-opt="B">It is used only when addressing two people</li>
+            <li data-opt="C">It is used exclusively by male speakers</li>
+            <li data-opt="D">It is used exclusively by female speakers</li>
+          </ul>
+          <p class="exp">Lesson 13 (Page 10) explicitly notes that 'أَنَا' means 'میں' (I) and is used by any speaker, whether masculine or feminine (مذکر یا مؤنث).</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">Which sentence in Lesson 13 illustrates a female speaker using 'أَنَا'?</p>
+          <ul>
+            <li data-opt="A">أَنَا عَجُوزٌ (I am an old woman)</li>
+            <li data-opt="B">أَنَا يُوسُفُ (I am Yusuf)</li>
+            <li data-opt="C">أَنَا نَذِيرٌ (I am a warner)</li>
+            <li data-opt="D">أَنَا رَسُولٌ (I am a messenger)</li>
+          </ul>
+          <p class="exp">Page 10 includes 'أَنَا عَجُوزٌ' (میں بڑھیا ہوں — I am an old woman) as a direct example of 'أَنَا' used by a feminine speaker.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What does 'أَنَا نَاصِحٌ' mean in Lesson 13?</p>
+          <ul>
+            <li data-opt="A">I am a worshipper</li>
+            <li data-opt="B">I am a sincere advisor / counselor</li>
+            <li data-opt="C">I am disassociated</li>
+            <li data-opt="D">I am a human being</li>
+          </ul>
+          <p class="exp">Page 10 translates 'أَنَا نَاصِحٌ' as 'میں نصیحت کرنے والا ہوں' (I am a sincere advisor).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">In Lesson 13, what is the meaning of 'مَهِينٌ' in the Quranic sentence 'أَنَا خَيْرٌ مِنْ هَذَا الَّذِي هُوَ مَهِينٌ'?</p>
+          <ul>
+            <li data-opt="A">Eloquent and noble</li>
+            <li data-opt="B">Wealthy and powerful</li>
+            <li data-opt="C">Wise and knowledgeable</li>
+            <li data-opt="D">Insignificant / despicable / lowly</li>
+          </ul>
+          <p class="exp">Sentence 7 on Page 10 translates 'مَهِينٌ' as 'کم تر / حقیر' (insignificant/lowly).</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">How is 'إِنَّمَا أَنَا رَسُولُ رَبِّكِ' translated in Lesson 13, and whom does 'رَبِّكِ' address?</p>
+          <ul>
+            <li data-opt="A">I am only the messenger of your (masculine) Lord</li>
+            <li data-opt="B">I am only the messenger of your (feminine) Lord</li>
+            <li data-opt="C">I am only the messenger of my Lord</li>
+            <li data-opt="D">I am only the messenger of their Lord</li>
+          </ul>
+          <p class="exp">Sentence 4 on Page 10 translates 'إِنَّمَا أَنَا رَسُولُ رَبِّكِ' as 'درحقیقت میں تیرے (مؤنث) رب کا رسول ہوں', addressing a female (Maryam) with 'ـكِ'.</p>
+        </article>
+        <article class="mcq" data-answer="A">
+          <p class="q">What grammatical effect occurs when a word starting with 'الْـ' (Alif-Laam) immediately follows 'أَنَا', as in 'أَنَا الْغَفُورُ الرَّحِيمُ'?</p>
+          <ul>
+            <li data-opt="A">It creates emphasis ('I alone am' / 'میں ہی')</li>
+            <li data-opt="B">It indicates plural speakers ('We')</li>
+            <li data-opt="C">It weakens the meaning of the adjective</li>
+            <li data-opt="D">It turns the sentence into a past-tense statement</li>
+          </ul>
+          <p class="exp">Page 10 states that when a word after 'أَنَا' starts with 'الْـ', emphasis is produced: 'میں ہی بخشنے والا، رحم کرنے والا ہوں'.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">What is the translation of 'إِنَّمَا الْعِلْمُ عِنْدَ اللَّهِ وَإِنَّمَا أَنَا نَذِيرٌ مُبِينٌ' in Lesson 13?</p>
+          <ul>
+            <li data-opt="A">All power belongs to Allah, and I am only a servant</li>
+            <li data-opt="B">The knowledge (of the Hour) is only with Allah, and I am only a clear warner</li>
+            <li data-opt="C">The signs are only with Allah, and I am only a clear messenger</li>
+            <li data-opt="D">Forgiveness is only with Allah, and I am only a reminder</li>
+          </ul>
+          <p class="exp">Sentence 6 on Page 10 translates 'إِنَّمَا الْعِلْمُ عِنْدَ اللَّهِ وَإِنَّمَا أَنَا نَذِيرٌ مُبِينٌ' as 'درحقیقت علم اللہ کے پاس ہے اور درحقیقت میں واضح ڈرانے والا ہوں'.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">In Lesson 13, what does 'أَنَا بَرِيءٌ' mean?</p>
+          <ul>
+            <li data-opt="A">I am most knowing</li>
+            <li data-opt="B">I am disassociated / free (of blame/responsibility)</li>
+            <li data-opt="C">I am a human being</li>
+            <li data-opt="D">I am better</li>
+          </ul>
+          <p class="exp">Page 10 translates 'أَنَا بَرِيءٌ' as 'میں بری / لا تعلق ہوں' (I am disassociated / free).</p>
+        </article>
+        <article class="mcq" data-answer="D">
+          <p class="q">What is the meaning of 'وَأَنَا النَّذِيرُ الْمُبِينُ' in Lesson 13?</p>
+          <ul>
+            <li data-opt="A">And I am the first of the believers</li>
+            <li data-opt="B">And I am a human like you</li>
+            <li data-opt="C">And I am the sincere advisor</li>
+            <li data-opt="D">And I alone am the clear warner</li>
+          </ul>
+          <p class="exp">Sentence 9 on Page 10 translates 'وَأَنَا النَّذِيرُ الْمُبِينُ' with emphasis ('الْـ') as 'اور میں ہی واضح ڈرانے والا ہوں'.</p>
+        </article>
+        <article class="mcq" data-answer="B">
+          <p class="q">Across Lessons 1, 5, and 13, what is the shared grammatical rule when a predicate noun after 'هُوَ', 'أَنْتَ', or 'أَنَا' begins with 'الْـ' (Alif-Laam)?</p>
+          <ul>
+            <li data-opt="A">The predicate noun takes a kasrah at the end</li>
+            <li data-opt="B">The sentence expresses exclusivity and emphasis (تاکید — 'ہی')</li>
+            <li data-opt="C">The sentence becomes a conditional clause</li>
+            <li data-opt="D">The pronoun changes from singular to plural</li>
+          </ul>
+          <p class="exp">Lessons 1, 5, and 13 consistently establish that placing a definite noun with 'الْـ' after 'هُوَ', 'أَنْتَ', or 'أَنَا' produces emphasis (تاکید), translated in Urdu as 'ہی' (alone/indeed).</p>
+        </article>
+      </div>
+    </div>
+
+  </section>
 
   <script src="script.js"></script>
 </body>

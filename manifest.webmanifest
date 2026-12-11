@@ -1,7 +1,7 @@
 {
-  "name": "ICP MCQ Practice Test",
-  "short_name": "ICP MCQs",
-  "description": "Ideology and Constitution of Pakistan – MCQ practice with instant feedback, results and mistake review. Works offline.",
+  "name": "Islamiyat & Holy Quran MCQ Test",
+  "short_name": "MCQ Test",
+  "description": "Practice Islamiyat and Understanding of Holy Quran MCQs with instant feedback, live timer, results and mistake review. Works offline.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
