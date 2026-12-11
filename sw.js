@@ -1,6 +1,6 @@
 /* Service worker – makes the MCQ test work offline after the first visit.
    When you change any file, increase CACHE_VERSION so phones get the update. */
-const CACHE_VERSION = 'islamic-mcq-v4';
+const CACHE_VERSION = 'islamic-mcq-v5';
 const APP_SHELL = [
   './',
   './index.html',
